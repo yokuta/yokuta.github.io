@@ -6,6 +6,76 @@
   <title>Mi Portfolio</title>
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:32px;
+}
+
+@media (max-width: 1100px){
+  .projects-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px){
+  .projects-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+
+<style>
+main{
+  width:100%;
+  max-width:1800px;
+  margin:0 auto;
+  padding:40px 60px;
+  box-sizing:border-box;
+}
+
+.projects-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3, 1fr) !important;
+  gap:40px !important;
+  width:100%;
+}
+
+.project-card{
+  width:100%;
+  min-height:420px;
+}
+
+.project-card img{
+  width: 85%;
+  max-height: 170px;
+  object-fit: contain;
+  border-radius: 14px;
+  margin: 24px auto 0 auto;
+  display: block;
+  background: rgba(255,255,255,0.04);
+}
+
+@media (max-width: 1200px){
+  .projects-grid{
+    grid-template-columns:repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px){
+  main{
+    padding:24px;
+  }
+
+  .projects-grid{
+    grid-template-columns:1fr !important;
+  }
+}
+</style>
+
 </head>
 <body class="scrollable">
   <!-- VIDEO DE FONDO -->
@@ -35,6 +105,20 @@
 
     <main>
       <section class="projects-grid">
+        <div class="project-card">
+          <img src="imagenes/proyectos/sunTrackMadrid.png" alt="SunTrack Madrid">
+          <h3>SunTrack Madrid</h3>
+          <p>Modelo geoespacial para analizar la exposición solar y las sombras en las terrazas de los baraes de Madrid a partir de datos LiDAR y simulación solar.</p>
+          <a href="https://yokuta.github.io/sunTrackMadrid/" target="_blank" rel="noopener noreferrer">Ver proyecto</a>
+        </div>
+
+		<div class="project-card">
+		  <img src="imagenes/proyectos/accesibilidadMadrid.png" alt="Accesibilidad en Madrid">
+		  <h3>Accesibilidad en Madrid</h3>
+		  <p>Análisis geoespacial de la accesibilidad peatonal en Madrid a partir de la anchura de las aceras. El proyecto identifica estrechamientos críticos y fragmentos inaccesibles que rompen la continuidad peatonal para personas con movilidad reducida.</p>
+		  <a href="https://yokuta.github.io/accesibilidadAcerasMadrid/" target="_blank" rel="noopener noreferrer">Ver proyecto</a>
+		</div>
+
         <div class="project-card">
           <img src="imagenes/proyectos/semanaGrande.png" alt="Proyecto Santander Semana Grande">
           <h3>Proyecto Santander - Semana Grande</h3>

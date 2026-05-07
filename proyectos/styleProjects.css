@@ -414,3 +414,20 @@ ul {
 .carousel-track a {
   flex: 0 0 100%;
 }
+
+
+.project-images.two-columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.project-images.two-columns img {
+  width: 48%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+

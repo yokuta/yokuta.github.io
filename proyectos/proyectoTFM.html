@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TFM - Juan Jiménez Fernández</title>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for scroll animations and layout */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: #1a202c;
+      z-index: -1;
+    }
+    .section-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .content-card {
+        background: white; /* o rgba(255, 255, 255, 0.95) si quieres transparencia */
+        border-radius: 1rem;
+        padding: 2rem;
+        max-width: 800px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* sombra más suave */
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+    <header class="fixed top-0 w-full bg-white text-gray-800 p-4 shadow-md z-10 border-b">
+
+    <div class="container mx-auto flex justify-between items-center">
+      <div class="logo">
+        <a href="https://yokuta.github.io/">
+          <img src="../imagenes/duck.gif" alt="Logo Duck" class="h-12">
+        </a>
+      </div>
+      <nav class="space-x-4">
+        <a href="../proyectos.html" class="hover:text-gray-300">Proyectos</a>
+        <a href="../sobre-mi.html" class="hover:text-gray-300">Sobre mí</a>
+      </nav>
+    </div>
+  </header>
+<!-- Scroll Progress Bar -->
+    <div id="scroll-progress-container">
+        <div id="scroll-progress-bar"></div>
+    </div>
+
+    <style>
+    #scroll-progress-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: transparent;
+        z-index: 50;
+    }
+
+    #scroll-progress-bar {
+        height: 100%;
+        width: 0%;
+        background: #38bdf8; /* sky-400 or pick any Tailwind color */
+        transition: width 0.2s ease-out;
+    }
+    </style>
+
+  <main class="pt-20">
+    <section class="section-container py-24 bg-[#fdfaf6]">
+    <div class="text-center max-w-4xl mx-auto fade-in-on-scroll">
+        <h1 class="text-5xl font-extrabold text-gray-900 mb-2">
+        De la validación al trayecto
+        </h1>
+        <p class="text-2xl text-gray-600 mb-8">
+        Reconstruyendo viajes en transporte público en Madrid
+        </p>
+
+        <h2 class="text-xl text-gray-700 mb-2">
+        Cómo reconstruir la movilidad cotidiana sin GPS ni datos personales
+        </h2>
+        <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+        Este proyecto propone una metodología innovadora para inferir trayectos reales en la red de transporte público madrileña, utilizando únicamente datos de validación. Un enfoque sin rastreo, pero con mucho que contar.
+        </p>
+    </div>
+
+    <!-- Imagen más pegada al texto y con animación funcional -->
+    <div class="mt-0 flex justify-center px-4 fade-in-on-scroll">
+        <div class="text-center transform transition duration-1000 ease-out hover:scale-105">
+        <img src="../imagenes/TFM/Usosdelsuelo.jpg" 
+            alt="Mapa de usos del suelo del municipio de Madrid"
+            class="rounded-xl shadow-md w-full max-w-md mx-auto">
+        <p class="mt-3 text-sm text-gray-500 italic">
+            Mapa de usos del suelo del municipio de Madrid.
+        </p>
+        </div>
+    </div>
+    </section>
+
+
+
+
+    <section class="section-container">
+    <!-- 1. Condensed Project Objective -->
+    <div class="content-card fade-in mb-12">
+        <h2 class="text-3xl font-semibold mb-4">El objetivo del proyecto</h2>
+        <p class="text-lg">Reconstruir trayectos reales de usuarios en la red de transporte público de Madrid a partir de validaciones, sin GPS ni datos personales, con el objetivo de entender patrones de movilidad y desigualdades territoriales.</p>
+    </div>
+
+    <!-- 2. Two-Column Block: Questions & Image -->
+    <div class="flex flex-col md:flex-row gap-10">
+        
+        <!-- Left: Questions -->
+        <div class="md:w-1/2 fade-in">
+        <h3 class="text-2xl font-semibold mb-4">Preguntas que guían el trabajo</h3>
+        <ul class="list-disc pl-6 space-y-3">
+            <li><strong>Metodológicas:</strong> ¿Es posible reconstruir trayectos completos solo con registros de entrada? ¿Qué ventajas tienen estas estrategias?</li>
+            <li><strong>Valoración:</strong> ¿Qué modo concentra más trayectos diarios? ¿Hay relación entre nivel socioeconómico y uso del transporte? ¿Cuál es el papel del autobús en zonas sin Metro?</li>
+        </ul>
+        </div>
+
+        <!-- Right: Image + Description on Scroll -->
+        <div class="md:w-1/2 relative fade-in-on-scroll">
+        <img src="../imagenes/TFM/mundoRealFicticio.png" alt="Mundo Real vs Mundo Digital" class="w-full rounded-lg shadow-md transform transition-transform duration-700 hover:scale-105">
+        <p class="mt-4 text-sm text-gray-600">Ejemplo de un día tipo: el usuario valida al entrar al Metro (1), transborda a autobús (2) y continúa su rutina. Solo se registran los puntos de validación, no el trayecto real.</p>
+        </div>
+        
+    </div>
+    </section>
+
+    <section class="section-container bg-gray-100">
+      <div class="content-card fade-in">
+        <h2 class="text-3xl font-semibold mb-4">Preparando los datos</h2>
+        <p>El análisis comenzó con más de 11 millones de validaciones de una semana de noviembre de 2019. Se filtraron viajes fuera de Madrid, registros anómalos y usuarios no representativos, dejando una base sólida para el estudio.</p>
+        <p class="mb-4">El presente trabajo se estructura como un proceso metodológico de carácter computacional, cuyo objetivo es transformar registros individuales de validación en trayectos plausibles dentro de una red de transporte público multimodal. Esta reconstrucción requiere una serie de etapas encadenadas que incluyen: la selección y limpieza del dataset, la reorganización de los datos por usuario, la estimación de tiempos de trayecto, la detección de transbordos, y la validación espacial y temporal de los resultados obtenidos.</p>
+        <p class="mb-4">La lógica de análisis sigue el enfoque conocido como trip-chain reconstruction, que busca agrupar secuencias de validaciones en desplazamientos completos. Dado que los datos disponibles contienen únicamente registros de entrada al sistema (sin información directa del destino), resulta necesario estimar la factibilidad del trayecto entre dos puntos consecutivos. Para ello, se comparan los tiempos reales entre validaciones con los tiempos estimados mediante rutas factibles extraídas de redes GTFS, incorporando márgenes de tolerancia adaptados al modo de transporte y a las condiciones del sistema.</p>
+        <p class="mb-4">El punto de partida de este trabajo fue la cesión de datos por parte del Consorcio Regional de Transportes de Madrid (CRTM) a mi tutor, a través del grupo de investigación tGIS. El conjunto de datos corresponde a una semana completa de validaciones (del 4 al 10 de noviembre de 2019), seleccionada como muestra para realizar estudios exploratorios.</p>
+        <p class="mb-4">El dataset incluía exclusivamente las validaciones de usuarios con algún tipo de abono transporte, por lo que no se registraron viajes realizados con billetes sencillos o de 10 viajes. Cada fila representaba una única validación, ordenada cronológicamente, e incluía los siguientes campos clave: Identificador anonimizado del usuario, Fecha y hora de validación, Código de operador y línea, Parada de validación, con coordenadas geográficas, Tipo y resultado de validación.</p>
+        <p class="mb-4">Estos campos ofrecían la posibilidad de reconstruir trayectos completos mediante el análisis de patrones de validación. Se aplicaron los siguientes filtros sobre el dataset: 1. Filtro geográfico: Se conservaron únicamente los registros de aquellos viajeros que hubiesen realizado validaciones exclusivamente dentro del municipio de Madrid. Esta decisión respondió a limitaciones técnicas iniciales: la librería principal para estimar rutas, r5py (versión 1.0.5), requiere datos de ficheros GTFS completos y actualizados. Sin embargo, los GTFS disponibles no cubrían muchas rutas interurbanas. Una verificación mediante web scraping a la web del CRTM identificó 63 líneas interurbanas ausentes, lo que podía comprometer la fiabilidad del análisis. Por tanto, se restringió el estudio a operadores con cobertura GTFS completa: EMT, Metro de Madrid y estaciones de Cercanías situadas dentro de la ciudad (como Sol o Nuevos Ministerios). 2. Filtro técnico: Se seleccionaron únicamente aquellas validaciones con un estado de validación válido. 3. Filtro de frecuencia de uso: Se eliminaron los usuarios con un número excesivamente alto o bajo de validaciones por semana. Se mantuvieron aquellos con entre 14 y 70 validaciones semanales (entre 2 y 10 por día), rango considerado coherente con un patrón de uso habitual del transporte público. Los usuarios con menos de 14 validaciones probablemente correspondan a usos esporádicos o poco representativos, mientras que aquellos con más de 70 validaciones podrían reflejar casos atípicos, como personal de la red, conductores, repartidores o usuarios con patrones no convencionales.</p>
+        <p class="mb-4">Tras aplicar estos filtros, el conjunto resultante se redujo a 524.775 usuarios, lo que representa el 32.9 % del total inicial, y una suma final de 11.386.993 validaciones.</p>
+        <p class="mb-4">El volumen y complejidad de los datos requería una infraestructura computacional capaz de soportar procesos intensivos de lectura, filtrado y escritura. Todo el trabajo fue desarrollado en un equipo local con las siguientes especificaciones técnicas: Procesador Intel Core i9 (16 CPUs, 8 cores) a 3.5 GHz. Memoria RAM: 32 GB. Sistema operativo: Ubuntu.</p>
+        <p class="mb-4">El tamaño inicial del dataset ascendía a más de 19 millones de validaciones válidas, correspondientes a 1,7 millones de tarjetas únicas, lo cual exigía optimizaciones específicas tanto a nivel de segmentación de datos como de paralelización de tareas. El procesamiento de datos se llevó a cabo íntegramente en Python, utilizando un flujo de trabajo modular apoyado en bases de datos optimizadas y herramientas específicas.</p>
+        <p class="mb-4">El grupo tGIS cargó inicialmente los datos en una instancia de MongoDB (ubicada en un nodo local), una base de datos NoSQL orientada a documentos. Si bien resultó útil por su flexibilidad, presentaba importantes problemas de rendimiento tanto en lectura como escritura. Esto se agravó durante una prueba en un miniclúster que no funcionó como se esperaba. Por ello, se optó por migrar los datos hacia un sistema más eficiente.</p>
+        <p class="mb-4">Una vez aplicados los filtros descritos, se procedió a organizar los datos por usuario, generando dos estructuras principales: Una colección con todas las validaciones filtradas. Una segunda colección con un recuento de validaciones por usuario. Dado el gran volumen de información, se dividieron los registros en archivos separados de hasta 10.000 usuarios, generando un total de 53 ficheros. Esta segmentación facilitó el análisis por lotes y evitó problemas de rendimiento.</p>
+        <p class="mb-4">Para el análisis intensivo se empleó FireDucks, una base de datos binaria en formato columnar. Esta herramienta permite acceder a los datos mediante operaciones vectorizadas (similares a pandas, pero más eficientes), y soporta sintaxis SQL. Gracias a FireDucks fue posible reutilizar resultados previos, evitar cálculos redundantes y ejecutar consultas complejas de forma rápida. Esta tecnología fue clave para procesar los 53 ficheros generados previamente.</p>
+        <p class="mb-4">El entorno de trabajo se basó en Python, con las siguientes bibliotecas principales: pandas, numpy para manejo de datos. fireducks como motor de análisis binario optimizado. r5py para estimación de rutas sobre redes GTFS. geopandas, shapely para operaciones espaciales. matplotlib, seaborn para generación de gráficos. Además, se emplearon QGIS y ArcGIS Pro en fases exploratorias y para validación visual de los datos geográficos.</p>
+        <p class="mb-4">El dataset no contenía información personal directa. Cada usuario estaba representado únicamente por un identificador anonimizado no asociable a datos reales. Durante el procesamiento, los resultados obtenidos eran agregados o anonimizados, sin necesidad de mantener vínculo alguno con identidades individuales, cumpliendo en todo momento los principios de protección de datos.</p>
+        <p class="mb-4">Una vez reconstruidos los trayectos, se llevó a cabo un proceso de análisis centrado en evaluar la coherencia espacial y temporal de los resultados. Para ello, se desarrollaron visualizaciones que permitieran comprobar si los patrones derivados eran consistentes con los ritmos urbanos conocidos. En el plano temporal, se agruparon las validaciones en intervalos de 15 minutos para generar gráficos de evolución diaria del uso del sistema de transporte. Esto permitió detectar los picos horarios típicos de días laborables y fines de semana, y verificar que el algoritmo reproduce con fidelidad los ciclos diarios de actividad. En el plano espacial, se analizaron los destinos reconstruidos para distintos grupos de usuarios (por frecuencia de uso o por barrio de residencia), mediante mapas de densidad y layouts comparativos.</p>
+        <p class="mb-4">Para profundizar en las dinámicas espaciales dentro de cada uno de los barrios seleccionados, se ha aplicado el estadístico Getis-Ord Gi*, un método clásico de análisis de puntos calientes que permite identificar agrupamientos estadísticamente significativos de alta (hot spots) o baja (cold spots) densidad de trayectos. Esta técnica permite ir más allá del simple conteo de validaciones y analizar la concentración efectiva de los flujos en el espacio.</p>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="content-card fade-in">
+        <h2 class="text-3xl font-semibold mb-4">El corazón del algoritmo</h2>
+        <p>El modelo usa un umbral de tolerancia temporal: si el tiempo entre validaciones es menor a <strong>1.5 veces el tiempo teórico + 10 minutos</strong>, se considera parte del mismo trayecto. Usando la librería <code>r5py</code> y datos GTFS, reconstruimos los trayectos de más de 100.000 usuarios.</p>
+        <p class="mb-4">Una vez seleccionados los usuarios con secuencias de validaciones completas, se aplicó un algoritmo para transformar dichas secuencias en trayectos completos dentro de la red de transporte público. El objetivo era determinar, para cada par de validaciones consecutivas realizadas por un mismo usuario, si ambas pertenecían al mismo trayecto (es decir, si representaban un transbordo dentro de un mismo desplazamiento) o si marcaban el inicio de un nuevo viaje.</p>
+        <p class="mb-4">Para ello, se comparó el tiempo real transcurrido entre la validación actual y la siguiente con el tiempo teórico que ese trayecto debería durar según la librería r5py. Si el tiempo real no superaba un umbral de tolerancia calculado sobre el tiempo teórico, se asumía que ambas validaciones correspondían al mismo trayecto.</p>
+        <p class="mb-4">Este umbral se definió como: Tolerancia = tiempo teórico × 1.5 + 10 minutos. El valor de 1.5 se introdujo para compensar dos fenómenos habituales: (1) que los tiempos GTFS representan tiempos teóricos sin tener en cuenta congestión en superficie o retrasos; y (2) que el funcionamiento real del sistema puede sufrir incidencias, paradas imprevistas o ajustes operativos no reflejados en los datos. Los 10 minutos adicionales se incorporan para contemplar los márgenes necesarios en transbordos internos, especialmente en estaciones grandes (como Avenida de América o Nuevos Ministerios), donde puede haber tiempos no representados explícitamente por r5py al enlazar tramos consecutivos.</p>
+        <p class="mb-4">Este umbral permitió capturar posibles retrasos, tiempos de espera o pequeñas desviaciones respecto al valor estimado. Si el tiempo real entre dos validaciones era inferior o igual a la tolerancia calculada, se consideraba un transbordo dentro del mismo trayecto (lo cual es aplicable, por ejemplo, entre diferentes autobuses de la EMT o entre modos distintos como Metro y EMT, pero no entre trenes o metros dentro de la misma red donde no se valida el trasbordo). En caso contrario, se interpretaba como el inicio de un nuevo viaje.</p>
+        <p class="mb-4">Además, se estableció una limitación temporal adicional: se admiten trayectos que cruzan de un día a otro (por ejemplo, de lunes a martes), siempre que el tiempo entre validaciones sea razonable y compatible con un desplazamiento real. No obstante, no se consideraban trayectos válidos aquellos que implicaran saltos temporales excesivos o días completos sin validaciones (por ejemplo, de lunes a jueves), ya que esto rompe la continuidad esperada en desplazamientos urbanos. Esta restricción garantiza la coherencia temporal de los trayectos y evita asociaciones arbitrarias entre validaciones no relacionadas. Creación de la variable nuevo_viaje: Para operacionalizar esta lógica, se generó un nuevo campo binario que compara cada par de validaciones consecutivas de un mismo usuario. Este campo toma el valor: nuevo_viaje = 0 si ambas validaciones pertenecen al mismo trayecto (transbordo), nuevo_viaje = 1 si se trata del inicio de un nuevo viaje.</p>
+        <p class="mb-4">De este modo, la variable nuevo_viaje permite interpretar cada secuencia de validaciones como un conjunto de trayectos. En cada grupo, el valor 1 marca el inicio de un nuevo viaje, mientras que los valores 0 señalan validaciones intermedias dentro del mismo trayecto. El resultado final es una secuencia ordenada de validaciones segmentada en viajes coherentes, que puede ser usada para identificar orígenes, destinos y etapas de transbordo.</p>
+        <p class="mb-4">A partir de la variable nuevo_viaje, se definieron los puntos de inicio y fin de cada trayecto: Origen de trayecto: La validación que inicia una nueva cadena de desplazamientos. Se identifica cuando nuevo_viaje = 1 y la validación anterior era el comienzo de la última etapa del último trayecto anterior. Destino de trayecto: La validación que sigue a una secuencia de transbordos y precede a un salto temporal. Se identifica cuando nuevo_viaje = 1 y la validación anterior era parte de un trayecto. Trayectos solitarios: En casos donde dos validaciones consecutivas presentan grandes saltos temporales y ambas tienen nuevo_viaje = 1, se consideran trayectos aislados. Tanto la validación actual como la siguiente representan desplazamientos independientes.</p>
+        <p class="mb-4">Esta lógica permite asociar a cada trayecto un origen, un destino y una hora de salida. Además, al estar vinculados a coordenadas espaciales, los trayectos pueden visualizarse en mapas y analizarse según zonas, medios o franjas horarias.</p>
+        <p class="mb-4">Mediante este procedimiento, se pudieron reconstruir un total de 1.540.165 trayectos completos, derivados de las validaciones de 101.691 usuarios únicos. Esta reconstrucción se fundamenta en comparaciones entre tiempos reales y estimados, usando reglas robustas para segmentar la secuencia de validaciones en desplazamientos coherentes. Los resultados fueron exportados en ficheros CSV, permitiendo su posterior análisis territorial y temporal. Estos datos se constituyen como base clave para los estudios de patrones de movilidad, análisis OD, y modelos de comportamiento de los usuarios del transporte público en Madrid.</p>
+        <p class="mb-4">Supongamos un usuario que reside en la zona de Entrevías y realiza diariamente desplazamientos hacia el campus universitario de Ciudad Universitaria. A lo largo de una jornada y parte del día siguiente, se registran las siguientes validaciones: 07:10 – Validación en una parada de autobús de EMT en Entrevías, 07:30 – Validación en la estación de Metro de Palos de la Frontera, 08:05 – Validación en el intercambiador de autobuses de Moncloa, 15:15 – Validación en una parada de autobús junto a la Facultad de Geografía e Historia, 15:35 – Validación en la estación de Metro de Ciudad Universitaria, 16:00 – Validación en una parada de autobús en Méndez Álvaro, 07:08 (día siguiente) – Validación en la parada de autobús de Entrevías.</p>
+        <p class="mb-4">A partir de esta secuencia y aplicando la lógica descrita, el algoritmo compara los tiempos reales entre validaciones con los tiempos estimados según redes GTFS y evalúa si corresponden a un único trayecto o a varios desplazamientos independientes. Interpretación de los trayectos: Viaje 1: Desde Entrevías (07:10) hasta la Facultad de Geografía e Historia, pasando por Palos de la Frontera y el intercambiador de Moncloa. El tiempo entre validaciones es razonable para un trayecto compuesto por varios transbordos realizados en la franja de la mañana. Todas las validaciones ocurren dentro de los márgenes de tolerancia. ⇒Trayecto reconstruido: Entrevías →Facultad de Geografía e Historia. Viaje 2: Desde la Facultad de Geografía e Historia (15:15) hasta Entrevías, pasando por Ciudad Universitaria y Méndez Álvaro. De nuevo, los tiempos entre validaciones se ajustan a los umbrales definidos y permiten reconstruir un trayecto coherente en sentido inverso. ⇒Trayecto reconstruido: Facultad de Geografía e Historia →Entrevías. Viaje 3: A las 07:08 del día siguiente se detecta una nueva validación en Entrevías. No hay ninguna validación previa cercana en el tiempo, por lo que se interpreta como el inicio de un trayecto aislado, cuyo destino se desconoce al no haberse registrado todavía la siguiente validación. ⇒Trayecto parcial: Origen en Entrevías; destino desconocido.</p>
+        <p class="mb-4">Este ejemplo evidencia cómo el algoritmo es capaz de segmentar secuencias complejas en trayectos distintos, utilizando únicamente información de entrada y considerando la factibilidad de los desplazamientos en tiempo y espacio. También permite gestionar trayectos que abarcan días distintos, siempre que se respeten las limitaciones horarias definidas.</p>
+        <img src="../imagenes/TFM/algoritmoDiagrama.png" alt="Diagrama del algoritmo" class="w-full rounded-lg shadow-md mt-4 fade-in">
+      </div>
+    </section>
+
+    <section class="section-container bg-gray-100">
+      <div class="content-card fade-in">
+        <h2 class="text-3xl font-semibold mb-4">De validaciones a trayectos</h2>
+        <p>El algoritmo identifica inicios, transbordos y destinos, generando una base OD realista. Las siguientes figuras muestran la distribución de etapas, duración y modos de transporte.</p>
+        <p class="mb-4">Tras la aplicación del algoritmo de reconstrucción de trayectos, es necesario comprobar que los resultados obtenidos son coherentes y representan patrones reales de movilidad urbana. Esta sección cumple una función de validación del modelo, sirviendo como paso previo al análisis por barrios que constituye el núcleo del caso de estudio. La validación se desarrolla en tres bloques: Análisis del reparto modal de los trayectos obtenidos, respondiendo a la pregunta: ¿Qué modo de transporte (Metro, autobús, Cercanías) concentra el mayor volumen de trayectos diarios dentro del municipio de Madrid? Identificación espacial de los principales puntos de transbordo mediante validaciones intermedias. Evaluación de los patrones de movilidad según la frecuencia de uso del transporte público, en línea con la pregunta: ¿Las personas con más validaciones semanales tienden a utilizar medios más complejos como el autobús frente a opciones directas como el Metro?</p>
+        <p class="mb-4">Una vez reconstruidos los trayectos origen–destino, se analizó la distribución de estos según el modo de transporte en el que se realizó la primera validación del trayecto. Gracias a la codificación del campo del identificador de la parada, que incorpora el operador del servicio (reflejado en los dos primeros dígitos), fue posible descomponer la muestra total por tipo de transporte.</p>
+        <p class="mb-4">Los resultados fueron los siguientes: Metro de Madrid: 835.491 etapas, EMT / Autobuses urbanos: 596.909 etapas, Cercanías RENFE: 97.157 etapas, Metro Ligero: 10.608 etapas. Estos datos confirman que el Metro constituye la columna vertebral de la movilidad madrileña, mientras que el autobús actúa como complemento clave en áreas sin cobertura ferroviaria. Cercanías y Metro Ligero presentan menor peso relativo, aunque su uso sigue siendo significativo en zonas específicas.</p>
+        <p class="mb-4">Además de este gráfico, se ha elaborado un segundo gráfico circular que muestra la distribución de las validaciones por modo de transporte. La comparación entre ambos gráficos revela una relación muy semejante entre el número de trayectos y el número de validaciones, lo cual es lógico teniendo en cuenta que cada viaje está compuesto por al menos una validación. En ambos casos el Metro continúa siendo la arteria central de la movilidad, seguido del autobús como elemento complementario y, en menor medida, Cercanías y Metro Ligero.</p>
+        <p class="mb-4">Como parte de la validación indirecta del algoritmo, se llevó a cabo un análisis temporal para comprobar si las variaciones detectadas en los trayectos reconstruidos se corresponden con los patrones horarios reales del transporte urbano. Para ello, se agruparon las validaciones en intervalos de 15 minutos y se elaboró un gráfico continuo que representa la evolución del uso del sistema de transporte a lo largo de cada día.</p>
+        <p class="mb-4">Como se puede observar, el patrón temporal presenta tres picos diferenciados a lo largo de los días laborables. El primero, más pronunciado, tiene lugar entre las 7:00 y las 9:00 de la mañana, coincidiendo con la franja de entrada al trabajo y al sistema educativo. El segundo pico, algo más tenue, se localiza en torno a las 13:00–15:00 horas, correspondiente a las salidas para la comida o cambios de turno. Finalmente, un tercer pico de actividad aparece entre las 17:00 y las 19:00 horas, asociado al retorno a casa o actividades de ocio vespertinas.</p>
+        <p class="mb-4">Este comportamiento se mantiene de manera estable entre lunes y jueves, reflejando la regularidad del patrón laboral convencional. No obstante, el viernes presenta una disminución en la intensidad del pico de tarde, lo que sugiere jornadas laborales reducidas o salidas anticipadas. En contraste, los fines de semana (sábado y domingo) muestran una dinámica completamente diferente: la intensidad de uso disminuye considerablemente y los picos horarios se suavizan, indicando una menor presión temporal y una estructura más laxa de desplazamientos.</p>
+        <p class="mb-4">Estos resultados son coherentes con los patrones clásicos de movilidad urbana y confirman que el algoritmo es capaz de replicar de forma precisa la lógica temporal del uso del transporte público. Asimismo, el hecho de que el periodo de estudio (del 4 al 10 de noviembre de 2019) se corresponda con una semana tipo, sin festivos ni anomalías, refuerza la validez de los datos analizados y la fiabilidad del modelo desarrollado.</p>
+        <p class="mb-4">El conjunto de análisis desarrollados demuestra que el modelo propuesto es capaz de distinguir de forma precisa los elementos clave de un trayecto: inicios, finales y transbordos. Tanto en contextos de baja como de alta frecuencia de uso, el algoritmo reconstruye trayectos coherentes con la estructura territorial de Madrid y con las características modales de la red de transporte. Además, al comparar los patrones espaciales, modales y horarios resultantes con el conocimiento existente sobre la movilidad urbana, se confirma que los resultados son consistentes y plausibles. Esta consistencia refuerza la validez metodológica del procedimiento, que no solo funciona técnicamente, sino que también permite extraer información de alto valor analítico. En definitiva, la validación empírica confirma que el algoritmo es una herramienta útil para analizar de forma estructurada la movilidad cotidiana, con capacidad para detectar desigualdades, identificar lógicas territoriales y contribuir a la planificación de políticas públicas más ajustadas a la realidad urbana.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+          <img src="../imagenes/TFM/figura7.jpg" alt="Distribución de etapas" class="w-full rounded-lg shadow-md fade-in">
+          <img src="../imagenes/TFM/figura8.jpg" alt="Duración de trayectos" class="w-full rounded-lg shadow-md fade-in">
+          <img src="../imagenes/TFM/figura9.jpg" alt="Distribución modal" class="w-full rounded-lg shadow-md fade-in">
+        </div>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="content-card fade-in">
+        <h2 class="text-3xl font-semibold mb-4">Análisis territorial</h2>
+        <p>Usando el estadístico <strong>Getis-Ord Gi*</strong>, se analizaron destinos en seis barrios, revelando zonas calientes y frías de movilidad. Esto muestra cómo la renta y la ubicación influyen en los patrones de viaje.</p>
+        <p class="mb-4">Tras haber explicado el funcionamiento del algoritmo de reconstrucción de trayectos, esta sección se centra en utilizar la información obtenida para realizar un análisis territorial más detallado. En concreto, se aborda la caracterización de la movilidad urbana desde la perspectiva de los barrios del municipio de Madrid, con el objetivo de identificar diferencias significativas en términos de flujos origen–destino, patrones de desplazamiento y modos de transporte predominantes, que puedan estar vinculadas a factores espaciales, sociales o de accesibilidad.</p>
+        <p class="mb-4">Uno de los principales desafíos de este análisis reside en la ausencia de información directa sobre el lugar de residencia de los usuarios de abono transporte, dado que el dataset original proporcionado por el CRTM no incluye datos censales ni de empadronamiento. Para solventar esta limitación, se ha llevado a cabo una estimación indirecta de la residencia habitual de los usuarios a partir de su comportamiento de movilidad. El enfoque seguido se basa en la suposición razonable de que los primeros desplazamientos del día, realizados entre las 6:00 y las 9:30 h, suelen corresponder al trayecto desde el domicilio hacia un lugar de actividad (trabajo, estudios, etc.). Por tanto, se han extraído todos los trayectos reconstruidos con inicio dentro de ese intervalo horario, y para cada usuario se ha contabilizado en qué barrio inicia más trayectos. El barrio con mayor frecuencia se asigna como su “residencia probable”. En los casos de empate entre barrios, el usuario se vincula a todos ellos, asumiendo que la incertidumbre no puede resolverse sin datos adicionales.</p>
+        <p class="mb-4">Sin embargo, durante el desarrollo de este procedimiento surgió una cuestión relevante relacionada con la geografía urbana y la granularidad del análisis. En la práctica, las estaciones de Metro y paradas de autobús no siempre se localizan de forma inequívoca dentro de un solo barrio. De hecho, es habitual que se sitúen en intersecciones o en calles limítrofes entre distritos y barrios diferentes, lo que puede introducir sesgos en la asignación territorial si no se tiene en cuenta. Para mitigar este efecto, se ha aplicado un buffer de 150 metros sobre la geometría de cada barrio, ampliando virtualmente sus límites para incluir también las infraestructuras de transporte cercanas que, aunque no estén contenidas formalmente en el polígono original, son funcionalmente accesibles desde ese barrio.</p>
+        <p class="mb-4">Un ejemplo ilustrativo es la estación de Metro de Cuatro Caminos, ubicada oficialmente en el barrio del mismo nombre dentro del distrito de Tetuán, pero cuyas entradas (bocas de metro) se reparten entre varios barrios contiguos. Esta situación se ejemplifica en un mapa, donde se observa cómo una misma infraestructura de transporte puede extender su área funcional sobre varios barrios colindantes, a pesar de estar registrada oficialmente dentro de uno solo. Concretamente, esta estación sirve a cuatro barrios distintos: Cuatro Caminos y Bellas Vistas (en Tetuán), y Arapiles y Ríos Rosas (en Chamberí). Además, la calle Raimundo Fernández Villaverde, que delimita parte de la zona, presenta paradas de autobús en ambos sentidos, cada uno en acera distinta y, por tanto, en barrios diferentes. La aplicación del buffer permite que todas estas situaciones se recojan correctamente, evitando que la asignación territorial de los trayectos dependa únicamente de la entrada específica utilizada por el usuario para acceder a la red. Esta lógica se aplica de forma sistemática tanto para estaciones de Metro como para paradas de autobús, y garantiza una representación más realista de la relación entre movilidad y territorio.</p>
+        <p class="mb-4">A partir de esta asignación territorial se han generado mapas de flujos agregados por barrio y se ha estudiado hacia dónde se desplazan los residentes de cada zona, tanto en términos de destinos como de modos utilizados.</p>
+        <p class="mb-4">Aunque el análisis de trayectos reconstruidos se ha realizado sobre el conjunto de los 131 barrios que componen el municipio de Madrid, en esta sección se ha optado por centrar la atención analítica en una muestra reducida de seis barrios, seleccionados estratégicamente por su diversidad en tres dimensiones clave: nivel de renta, localización geográfica (centro vs periferia) y disponibilidad de transporte público. Esta selección responde al objetivo de estudiar cómo se relacionan los patrones de movilidad cotidiana con factores estructurales como la desigualdad territorial, el nivel socioeconómico y la accesibilidad modal. Tal como señalan Oviedo & Titheridge, 2015, las políticas de movilidad urbana no pueden entenderse sin tener en cuenta la equidad territorial en el acceso a servicios y oportunidades.</p>
+        <p class="mb-4">Los seis barrios seleccionados y su categorización según nivel de renta media (año 2019) son los siguientes: Arapiles: barrio de renta alta, céntrico y con alta densidad modal, especialmente de Metro. El Plantío: barrio de renta muy alta, periférico y con escasa cobertura de transporte público, especialmente ferroviario. La Piovera: barrio periférico con renta alta, pero con una oferta de transporte público mayor que la de El Plantío, lo que permite contrastar dos perfiles de periferias acomodadas con distinta accesibilidad. Pueblo Nuevo: barrio de renta media-baja, situado en el este de Madrid, con presencia de Metro y varias líneas de autobús. San Diego: barrio de renta muy baja, también al sur, con fuerte dependencia del autobús como modo principal de conexión. Vista Alegre: barrio de renta baja, ubicado al sur, con infraestructura modal mixta pero limitada en cobertura ferroviaria.</p>
+        <p class="mb-4">Esta categorización permite agrupar los barrios en tres niveles de renta y accesibilidad urbana: Alta renta (>25.000€): El Plantío, Arapiles, La Piovera. Media-baja renta (10.000–16.000€): Pueblo Nuevo, Vista Alegre. Baja renta (<11.000€): San Diego.</p>
+        <p class="mb-4">Además de la renta, se ha tenido en cuenta el número de paradas de autobús y estaciones de Metro presentes en cada barrio, lo cual influye directamente en el tipo de trayectos observables y en la posibilidad de realizar desplazamientos sin transbordos. En conjunto, esta muestra permite observar la interacción entre renta, infraestructura disponible y patrones reales de desplazamiento, proporcionando una base sólida para evaluar si el transporte público en Madrid actúa como un conector universal o como un factor que refuerza desigualdades preexistentes.</p>
+        <p class="mb-4">Para profundizar en las dinámicas espaciales dentro de cada uno de los barrios seleccionados, se ha aplicado el estadístico Getis-Ord Gi*, un método clásico de análisis de puntos calientes que permite identificar agrupamientos estadísticamente significativos de alta (hot spots) o baja (cold spots) densidad de trayectos. Esta técnica permite ir más allá del simple conteo de validaciones y analizar la concentración efectiva de los flujos en el espacio.</p>
+        <p class="mb-4">Los resultados evidencian patrones diferenciados de movilidad cotidiana en función del perfil socioeconómico, la localización y la estructura modal de cada barrio. Si bien todos los barrios analizados forman parte del mismo sistema de transporte público, su relación con este varía de forma significativa en términos de intensidad, dirección y concentración espacial de los trayectos.</p>
+        <p class="mb-4">En el caso de El Plantío, los resultados son muy claros: los pocos puntos calientes se concentran en barrios cercanos, mientras que el resto de la ciudad, especialmente el este, aparece como un conjunto de cold spots. Esta baja dispersión geográfica puede interpretarse como el resultado combinado de una escasa infraestructura de transporte público (sin Metro ni Cercanías) y un nivel de renta muy elevado, que hace que muchos residentes opten por medios privados de desplazamiento. En este sentido, la desconexión del sistema no se produce por falta de demanda, sino por una elección condicionada por el contexto.</p>
+        <p class="mb-4">Arapiles, por el contrario, muestra una fuerte conexión con el centro de la ciudad, especialmente con el anillo interior de la M-30. La mayoría de los trayectos se concentran en esta zona, mientras que el este y el sur presentan menor intensidad. Esto sugiere que, en barrios céntricos con alta densidad modal y renta elevada, la movilidad se realiza principalmente dentro de un radio geográfico cercano, facilitada por una buena cobertura de Metro y la posibilidad de realizar trayectos breves con una o dos validaciones. La movilidad es más eficiente, pero también más contenida.</p>
+        <p class="mb-4">La Piovera, a pesar de ser un barrio de renta alta en la periferia, presenta una movilidad espacial intermedia. Aunque se detectan algunos puntos calientes en zonas del norte y centro de la ciudad (Chamartín, Salamanca, Plaza Castilla, Hortaleza), la parte sur aparece como un claro cold spot. Esto sugiere una movilidad selectiva: los residentes se desplazan hacia zonas con mayor concentración de oficinas o servicios de alto valor añadido, lo cual refleja una lógica funcional y socioeconómica más que una dependencia modal generalizada.</p>
+        <p class="mb-4">El patrón cambia radicalmente en Pueblo Nuevo, donde los puntos calientes se extienden hacia el este y el sur de Madrid. Este barrio, de renta media-baja, muestra un uso más intensivo del transporte público, con una dispersión geográfica mayor y una dependencia funcional más amplia. A diferencia de La Piovera, aquí los desplazamientos no se concentran en zonas específicas, sino que abarcan múltiples áreas, incluyendo barrios con perfiles socioeconómicos similares. Llama la atención la aparición de un área gris en el suroeste, cerca de Aluche, que podría reflejar una menor conectividad o relación funcional con esa zona.</p>
+        <p class="mb-4">San Diego confirma esta lógica: como barrio de renta baja, presenta una gran extensión de puntos calientes en el sur de Madrid. Los trayectos son numerosos y próximos, lo que puede interpretarse como una movilidad cotidiana condicionada tanto por la necesidad como por las limitaciones estructurales. Al igual que Pueblo Nuevo, San Diego muestra un patrón de movilidad densa pero localizada, donde el autobús juega un papel fundamental como conector cotidiano.</p>
+        <p class="mb-4">Finalmente, Vista Alegre es el barrio que presenta la mancha de puntos calientes más extensa de todos los analizados. Desde el suroeste de la ciudad, los trayectos se proyectan hacia el centro, lo que indica una movilidad de largo alcance dentro del sistema. Sin embargo, el este de Madrid aparece como un claro cold spot, lo que sugiere una escasa interacción funcional con esa zona. Este patrón confirma que, aun en contextos de renta baja, los residentes de algunos barrios muestran una gran actividad de movilidad, orientada a zonas con mayor densidad de servicios, empleo o conectividad modal.</p>
+        <p class="mb-4">En conjunto, este análisis confirma que la movilidad urbana es un fenómeno profundamente estructurado por la renta, la localización y la infraestructura disponible. Los barrios de renta alta tienden a presentar una movilidad más contenida, selectiva o incluso externalizada (por el uso del coche privado), mientras que los barrios de renta baja muestran una movilidad más dependiente del transporte público, más densa y con una mayor extensión geográfica. Estas diferencias no solo reflejan desigualdades en el acceso al sistema, sino también en el tipo de ciudad que se puede vivir y alcanzar desde cada barrio.</p>
+        <p class="mb-4">Como complemento al análisis espacial presentado, se ha desarrollado una herramienta interactiva de visualización web que permite explorar los resultados obtenidos para cada uno de los barrios del municipio de Madrid. La herramienta, accesible desde el siguiente enlace: Mapa de barrios de Madrid, permite seleccionar un barrio mediante un buscador y observar hacia qué zonas de la ciudad se desplazan sus residentes a lo largo del día. Para cada barrio se ofrecen dos tipos de visualización complementaria: Mapa de destinos: representa de forma agregada los puntos de destino de los trayectos iniciados en el barrio seleccionado, reflejando la intensidad de conexiones con otras zonas del municipio. Animación de viajes: muestra una representación dinámica de los desplazamientos realizados desde ese barrio a lo largo del día, permitiendo observar el comportamiento horario y la evolución temporal del flujo de movilidad.</p>
+        <p class="mb-4">En la parte inferior izquierda de los mapas animados, se incluye una barra de control que permite: Modificar la velocidad de reproducción (FPS), para adaptar el ritmo de la animación. Desplazarse hacia adelante o hacia atrás en la línea temporal, explorando distintas franjas horarias del día.</p>
+        <p class="mb-4">Este entorno interactivo facilita una lectura más intuitiva de los patrones de movilidad, permitiendo al usuario explorar diferencias entre barrios, identificar destinos predominantes y comprender mejor las lógicas espaciales que estructuran los trayectos urbanos. La herramienta ha sido diseñada con un enfoque divulgativo y técnico, permitiendo su uso tanto en entornos académicos como para comunicación pública.</p>
+        <img src="../imagenes/TFM/heatmaps.png" alt="Hotspots por barrio" class="w-full rounded-lg shadow-md mt-4 fade-in">
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="content-card fade-in">
+        <h2 class="text-3xl font-semibold mb-4">Transbordos y trayectos Bus–Bus</h2>
+        <p>Los nodos de transbordo, como Sol o Plaza Castilla, son clave. Además, se detectaron más de 45.000 trayectos Bus–Bus en barrios periféricos, formando corredores funcionales.</p>
+        <p class="mb-4">Los transbordos entre modos de transporte son elementos estructurales en la movilidad urbana y una de las claves del presente estudio. El sistema de validaciones analizado, al estar basado únicamente en datos de entrada, solo permite reconstruir trayectos cuando hay una secuencia de registros consecutivos. Por ello, los intercambios modales, especialmente aquellos que implican un paso físico por un nuevo lector, son esenciales para detectar desplazamientos completos. Este apartado explora los puntos de validación intermedia como indicadores de transbordo, y analiza el caso particular de trayectos encadenados tipo Bus–Bus, que revelan estrategias adaptativas en entornos con baja conectividad ferroviaria.</p>
+        <p class="mb-4">Con el fin de evaluar la capacidad del algoritmo para identificar transbordos reales o cambios intermodales, se analizaron las validaciones intermedias, es decir, aquellas que no corresponden al inicio ni al final del trayecto, sino a un punto de conexión entre modos o líneas. El mapa de densidad de estas validaciones intermedias revela una concentración destacada en tres nodos principales, donde es esperable que se produzcan intercambios modales debido a la estructura de la red de transporte: Sol: conexión entre Cercanías y las líneas 1, 2 y 3 de Metro, con alta presencia de autobuses urbanos. Nuevos Ministerios: intercambiador estratégico que combina tres líneas de Metro (6, 8, 10), Cercanías y múltiples líneas de autobuses urbanos. Plaza Castilla: gran hub de transbordo con convergencia de varias líneas de Metro y autobuses urbanos e interurbanos.</p>
+        <p class="mb-4">Además, en zonas del norte como Las Tablas y Tres Olivos se observan también patrones muy claros de doble validación, derivados tanto de la necesidad de cambiar entre Metro convencional y Metro Ligero como de realizar paso por tornos en estaciones de conexión. Este comportamiento es especialmente frecuente en estaciones donde confluyen múltiples líneas, ya que los cambios de andén o de vestíbulo suelen requerir una nueva validación. Estos puntos de elevada intensidad de registros refuerzan la utilidad del análisis intermedio para identificar nodos de transferencia relevantes dentro del sistema.</p>
+        <p class="mb-4">Este análisis respalda la coherencia del algoritmo: los puntos de alta densidad coinciden con ubicaciones donde, como era de esperar, se producen transbordos entre modos de transporte, validando así la lógica espacial y temporal aplicada en el proceso de reconstrucción.</p>
+        <p class="mb-4">Tras el análisis por barrios y la validación del algoritmo de reconstrucción de trayectos, esta sección aborda un nuevo enfoque orientado a estudiar patrones de movilidad compleja en la ciudad de Madrid. En particular, se analizan las secuencias de trayectos encadenados Bus–Bus, es decir, aquellos desplazamientos que implican múltiples validaciones consecutivas en autobús, sin transición a otros modos como Metro o Cercanías.</p>
+        <p class="mb-4">Este análisis complementa los anteriores al poner el foco en un fenómeno específico que refleja limitaciones estructurales de la red de transporte público y estrategias adaptativas de los usuarios. Al identificar y caracterizar estas secuencias, se busca comprender mejor cómo la falta de cobertura ferroviaria directa en ciertos barrios obliga a recurrir al autobús como modo principal de conexión, lo que tiene implicaciones en términos de accesibilidad, equidad modal y justicia espacial. Además, permite explorar el papel del autobús como red alternativa o sustitutiva en zonas donde la cobertura ferroviaria es insuficiente, contribuyendo así a responder una de las preguntas planteadas en los objetivos del trabajo sobre su función dentro del sistema de transporte público.</p>
+        <p class="mb-4">Para detectar este tipo de trayectos encadenados se aplicó un filtrado específico sobre el conjunto de trayectos previamente reconstruidos. El objetivo fue aislar secuencias consecutivas de validaciones que cumplieran simultáneamente las siguientes condiciones: 1. Ambas validaciones corresponden al modo autobús, identificadas mediante el prefijo 03_ en el identificador de parada. 2. La primera validación debe tener asignado el valor número de viaje = 1, al tratarse de una etapa de transbordo. La segunda validación puede tener valor número de viaje = 1 o número de viaje = 0, ya que puede representar tanto el final del trayecto tras el transbordo como una etapa intermedia de un desplazamiento más largo. 3. La validación posterior ocurre inmediatamente después de la anterior dentro de la secuencia de un mismo usuario, permitiendo suponer una continuidad espacial y temporal.</p>
+        <p class="mb-4">Los trayectos encadenados Bus–Bus ofrecen una perspectiva distinta respecto a los patrones analizados previamente. Mientras que la estructura del Metro articulaba los flujos de movilidad de forma clara, este tipo de trayectos evidencia una lógica más vinculada a la red viaria y a la falta de conectividad ferroviaria. Se han identificado cuatro grandes áreas periféricas donde se concentra un número elevado de trayectos Bus–Bus: Sureste: En el distrito de Puente de Vallecas, particularmente en los barrios de Entrevías, San Diego y Palomeras Bajas, la ausencia de continuidad ferroviaria obliga a recurrir a conexiones en autobús para alcanzar otras zonas de la ciudad. Suroeste: En el distrito de Latina, el barrio de Las Águilas presenta una notable densidad de transbordos Bus–Bus, probablemente asociada a la fragmentación modal entre periferia y centros de actividad. Noroeste: En Fuencarral-El Pardo destacan los barrios de Peñagrande y Valverde, zonas residenciales con carencia de cobertura de Metro pese a su densidad poblacional. Este: En los barrios de Fontarrón (Moratalaz) y Rejas (San Blas-Canillejas) se observa también un número significativo de intercambios Bus–Bus, reflejo de la limitada accesibilidad ferroviaria de estas áreas.</p>
+        <p class="mb-4">Más allá de estas concentraciones puntuales, el mapa revela la existencia de corredores funcionales de autobús que siguen de cerca la estructura del viario principal: El eje norte-sur de la Castellana, que mantiene un flujo alto de validaciones incluso en tramos no cubiertos por Metro, operando como un corredor prioritario en superficie. En el este, un eje formado por las calles Marqués de Corbera, Francisco Villaespesa, Ascao, Hermanos García Noblejas y Arturo Soria, que conecta el sureste con el noreste de la ciudad a través de múltiples transbordos en autobús, compensando la falta de cobertura ferroviaria. En el barrio de Salamanca, la estructura reticular del viario también muestra patrones lineales de movilidad en autobús, donde la planificación urbana y la infraestructura viaria influyen en la forma de los trayectos encadenados.</p>
+        <p class="mb-4">Estos resultados confirman que, en ausencia de alternativas ferroviarias, el autobús no actúa como un simple modo complementario, sino como el principal conector territorial en muchos sectores de la ciudad, siguiendo patrones espaciales condicionados por el trazado vial.</p>
+        <p class="mb-4">El estudio conjunto de las validaciones intermedias y de los trayectos encadenados tipo Bus–Bus permite profundizar en la estructura interna de los desplazamientos urbanos en Madrid. Ambos enfoques, aunque centrados en fenómenos diferentes, ofrecen información complementaria sobre los mecanismos de conexión entre modos y líneas dentro del sistema de transporte público.</p>
+        <p class="mb-4">Por un lado, el análisis espacial de validaciones intermedias ha evidenciado la existencia de nodos de transbordo bien definidos, donde confluyen múltiples modos de transporte y se produce un elevado volumen de registros intermedios. Estos puntos,como Sol, Nuevos Ministerios o Plaza Castilla, confirman la capacidad del algoritmo para detectar transbordos reales, validando su coherencia espacial y temporal. Asimismo, reflejan el papel central de determinados intercambiadores en la organización funcional de la movilidad metropolitana.</p>
+        <p class="mb-4">Por otro lado, la exploración de trayectos encadenados tipo Bus–Bus ha permitido identificar patrones de movilidad compleja en áreas periféricas con baja conectividad ferroviaria. Lejos de ser casos anecdóticos, estos trayectos revelan dinámicas estructurales de dependencia del autobús como modo principal de desplazamiento en entornos vulnerables o mal conectados.</p>
+        <p class="mb-4">Las principales conclusiones derivadas de ambos análisis son: Los intercambios intermodales se concentran en nodos estratégicos que estructuran la movilidad urbana y actúan como ejes de redistribución modal. La detección de validaciones intermedias es una herramienta eficaz para evaluar la funcionalidad de estos nodos y verificar la lógica del algoritmo. Los trayectos Bus–Bus se agrupan en zonas periféricas sin cobertura ferroviaria, revelando una desigualdad estructural en el acceso al transporte multimodal. Existen corredores de autobús que operan como redes paralelas al sistema ferroviario, especialmente en barrios donde la estructura urbana y la red vial condicionan los desplazamientos. Tanto el análisis intermedio como el de secuencias Bus–Bus refuerzan la importancia de considerar al autobús como una pieza clave en la equidad territorial y la planificación del transporte público.</p>
+        <p class="mb-4">En definitiva, estas herramientas de análisis permiten no solo validar el modelo de reconstrucción propuesto, sino también aportar evidencia empírica sobre los patrones reales de movilidad, los desequilibrios del sistema y las posibles estrategias para mejorar la conectividad y la justicia modal en Madrid.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <img src="../imagenes/TFM/validacionesIntermedias.jpg" alt="Validaciones intermedias" class="w-full rounded-lg shadow-md fade-in">
+          <img src="../imagenes/TFM/busbustitulo.jpg" alt="Encadenamientos Bus–Bus" class="w-full rounded-lg shadow-md fade-in">
+        </div>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="content-card fade-in">
+        <h2 class="text-3xl font-semibold mb-4">Patrones según el uso</h2>
+        <p>Usuarios con menos de 14 validaciones semanales tienen destinos céntricos, mientras que los de uso intensivo (más de 35) muestran flujos periféricos complejos.</p>
+        <p class="mb-4">Como parte de la validación del algoritmo de reconstrucción de trayectos, se realizó un análisis complementario centrado en los patrones de movilidad en función de la frecuencia de uso del transporte público. Este enfoque permite comprobar si los trayectos generados responden a patrones teóricamente plausibles: en concreto, si los usuarios con menor número de validaciones semanales tienden a operar en entornos céntricos con viajes simples y directos, mientras que los usuarios de alta frecuencia presentan trayectos más largos, fragmentados y multimodales.</p>
+        <p class="mb-4">Para ello, se seleccionaron aleatoriamente dos subconjuntos de usuarios: Baja frecuencia: 2.500 usuarios con 14 validaciones semanales (equivalente a una media de dos validaciones diarias). Alta frecuencia: 2.500 usuarios con más de 45 validaciones semanales (más de seis validaciones diarias de media).</p>
+        <p class="mb-4">A partir de estas muestras, se reconstruyeron los trayectos origen–destino correspondientes. El grupo de baja frecuencia acumuló un total de 25.095 trayectos, mientras que el grupo de alta frecuencia alcanzó los 45.365 trayectos. Este diferencial confirma empíricamente que un mayor número de validaciones semanales se traduce en más trayectos completos, descartando que se trate de fragmentos redundantes o duplicados. El algoritmo identifica correctamente los inicios y finales de trayecto incluso en contextos de uso intensivo, reforzando su validez metodológica.</p>
+        <p class="mb-4">Desde un punto de vista espacial, los patrones muestran diferencias notables entre ambos grupos: Usuarios de baja frecuencia: Sus destinos se concentran en el centro de la ciudad, especialmente en nodos como Sol, Gran Vía, Atocha o Moncloa, donde la alta densidad de estaciones de Metro permite realizar trayectos completos con una única validación. Usuarios de alta frecuencia: Presentan trayectos dispersos por la corona periférica de Madrid, con focos en zonas como San Blas, Carabanchel Alto, Villaverde, Valdecarros o Ensanche de Vallecas. La menor cobertura directa de Metro en estas áreas obliga a concatenar modos (bus + metro) y realizar más validaciones para completar los desplazamientos.</p>
+        <p class="mb-4">Además, los mapas generados muestran un fenómeno relevante: en los trayectos de usuarios de alta frecuencia es común que el punto de origen esté en barrios sin estaciones de Metro, donde las paradas de autobús actúan como nodos de acceso a la red ferroviaria, generando dobles validaciones por trayecto. En contraste, los entornos céntricos requieren una sola validación en la mayoría de los casos, lo cual evidencia un patrón desigual en la forma de desplazarse.</p>
+        <p class="mb-4">Para reforzar la diferenciación visual, los layouts cartográficos se generaron con escalas de color distintas: tonos azules para los usuarios de alta frecuencia, donde el autobús tiene mayor peso, y gamas rojizas para los usuarios de baja frecuencia, más asociados al uso del Metro.</p>
+        <p class="mb-4">Este análisis apoya la solidez del algoritmo en distintos contextos de uso. En primer lugar, permite comprobar que el modelo de reconstrucción diferencia correctamente entre inicios, finales y transbordos, incluso cuando la intensidad de uso es alta. En segundo lugar, se constata que la distribución espacial y modal de los trayectos generados coincide con la lógica territorial de la ciudad y con la estructura real de la red de transporte. Por último, se pone de relieve una desigualdad estructural: los residentes en zonas periféricas deben afrontar trayectos más largos, multimodales y con mayor carga de validaciones, lo que implica no solo una mayor inversión de tiempo y esfuerzo, sino también una menor eficiencia comparativa respecto a quienes viven en áreas mejor conectadas.</p>
+        <p class="mb-4">En línea con lo descrito por Lucas et al. (2016), estos resultados son coherentes con la literatura académica que señala cómo la localización, la conectividad modal y la densidad de servicios condicionan los patrones de movilidad cotidiana. En particular, las poblaciones que residen en ubicaciones periféricas tienden a experimentar situaciones de transport poverty, caracterizadas por trayectos más largos, mayor número de transbordos y dependencia de modos menos eficientes como el autobús. Esta evidencia refuerza la dimensión estructural de las desigualdades modales observadas a lo largo del análisis.</p>
+        <p class="mb-4">En conjunto, esta validación no solo confirma el funcionamiento interno del algoritmo, sino que también refuerza su utilidad como herramienta analítica para revelar desigualdades estructurales y lógicas de funcionamiento del sistema de transporte madrileño.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <img src="../imagenes/TFM/destinos14SinTitulo.jpg" alt="Baja frecuencia" class="w-full rounded-lg shadow-md fade-in">
+          <img src="../imagenes/TFM/destinos35SinTitulo.jpg" alt="Alta frecuencia" class="w-full rounded-lg shadow-md fade-in">
+        </div>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="content-card fade-in">
+        <h2 class="text-3xl font-semibold mb-4">Desigualdades entre barrios</h2>
+        <p>El análisis muestra que barrios como El Plantío tienen movilidad limitada, mientras que Vista Alegre y San Diego conectan extensamente con el centro, influenciados por renta y accesibilidad.</p>
+        <p class="mb-4">Ver section on Análisis territorial above, as it covers this.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <img src="../imagenes/TFM/figura15.jpg" alt="Movilidad en Vista Alegre" class="w-full rounded-lg shadow-md fade-in">
+          <img src="../imagenes/TFM/figura16.jpg" alt="Movilidad en San Diego" class="w-full rounded-lg shadow-md fade-in">
+        </div>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="content-card fade-in">
+        <h2 class="text-3xl font-semibold mb-4">Conclusiones y futuro</h2>
+        <p>Este proyecto demuestra que los trayectos reales pueden reconstruirse con datos anonimizados, revelando patrones de movilidad influenciados por ubicación y renta. Futuras mejoras incluyen refinar el algoritmo y añadir datos sociodemográficos.</p>
+        <p class="mb-4">Este Trabajo Fin de Máster ha abordado un reto metodológico y conceptual de gran complejidad: la reconstrucción de trayectos reales a partir de datos de validación del transporte público, en un contexto urbano denso y multimodal como el de la ciudad de Madrid. A diferencia de otros enfoques más comunes centrados en encuestas, simulaciones o GPS, este trabajo parte de una fuente de datos infrautilizada, pero con enorme potencial: los registros masivos de validaciones de usuarios con abono transporte.</p>
+        <p class="mb-4">Desde el inicio, el objetivo ha sido explorar si, a partir únicamente de datos de validación, es posible reconstruir trayectos plausibles que permitan aproximarse a una imagen operativa de los patrones reales de movilidad urbana. Para ello, se desarrolló una metodología orientada a comprobar si los trayectos obtenidos resultaban coherentes con el funcionamiento esperado de la red de transporte. Aunque el procedimiento no garantiza una reconstrucción perfecta, los resultados obtenidos respaldan la validez general del enfoque y justifican su aplicación como base para futuros desarrollos metodológicos.</p>
+        <p class="mb-4">Esta reconstrucción ha requerido el desarrollo de un algoritmo específico, capaz de identificar secuencias de validaciones, estimar tiempos entre paradas con herramientas como r5py, y discriminar trayectos reales mediante heurísticas espaciales y temporales validadas en profundidad. El resultado ha sido un proceso automatizado, robusto y escalable, que una vez aplicado sobre el conjunto de datos, permite obtener trayectos completos con notable coherencia espacial y lógica modal. Uno de los elementos más destacados del trabajo ha sido precisamente la validación rigurosa de este algoritmo. A lo largo del análisis se han explorado múltiples indicadores de coherencia: desde el uso de validaciones intermedias en nodos clave, hasta el análisis comparativo de usuarios con distintos perfiles de uso, o la distribución espacial de orígenes y destinos según barrios. En todos los casos, los resultados han sido consistentes con lo que cabría esperar de una red como la de Madrid, lo que sugiere que el enfoque propuesto no solo es técnicamente viable, sino metodológicamente sólido.</p>
+        <p class="mb-4">Este trabajo ha puesto de manifiesto que, mediante un tratamiento cuidadoso y estructurado de los datos, es factible obtener información valiosa sobre los patrones de movilidad de los ciudadanos. Esto tiene implicaciones importantes tanto para la investigación académica como para la planificación urbana y el diseño de políticas públicas. Más aún, se ha logrado sin necesidad de recurrir a fuentes más invasivas, tecnologías de rastreo o extracción masiva de datos personales. En este sentido, cabe introducir una reflexión más amplia vinculada a los debates actuales sobre datos, privacidad y poder. En su obra La era del capitalismo de la vigilancia, se plantea cómo muchas de las grandes plataformas tecnológicas contemporáneas han basado su modelo de negocio en la apropiación masiva de datos de comportamiento sin consentimiento explícito, construyendo sistemas de predicción altamente rentables pero opacos y, en muchos casos, éticamente cuestionables. Frente a esta lógica, este TFM propone un enfoque alternativo: utilizar datos que ya se generan de forma rutinaria y legítima en los sistemas públicos, como las validaciones de transporte, para generar conocimiento útil y respetuoso con los derechos de los usuarios. Lo que este trabajo demuestra es que no es necesario invadir la privacidad de los usuarios para entender cómo se mueven. Las validaciones, registradas de forma anónima y sistemática, permiten inferir con notable precisión patrones colectivos de movilidad, e incluso estimar con cierto realismo la magnitud y dirección de los flujos urbanos. Este enfoque abre la puerta a futuras investigaciones basadas en datos abiertos, metodologías reproducibles y colaboración institucional transparente.</p>
+        <p class="mb-4">En conclusión, este TFM no solo ha servido como prueba de concepto para reconstruir trayectos a partir de validaciones, sino que también ha puesto de manifiesto el potencial de estos datos para analizar dinámicas territoriales, desigualdades modales y estructuras espaciales complejas. El algoritmo desarrollado ha mostrado un rendimiento notable y podría aplicarse en otros contextos metropolitanos. Además, se han respondido satisfactoriamente todas las preguntas de investigación planteadas en los objetivos, aportando evidencia empírica para comprender la movilidad urbana desde múltiples dimensiones.</p>
+        <p class="mb-4">Más allá de la técnica, este trabajo plantea una idea de fondo: los datos públicos, bien tratados, pueden ser una herramienta poderosa al servicio de una movilidad más eficiente, más justa y más democrática.</p>
+        <p class="mb-4">Como todo trabajo aplicado sobre datos reales y procesos complejos, este TFM ha enfrentado diversas limitaciones, tanto técnicas como operativas. La primera de ellas es de carácter estructural: la falta de disponibilidad completa y actualizada de archivos GTFS para toda la Comunidad de Madrid. Esta carencia ha impedido escalar el análisis más allá del municipio de Madrid, limitando la posibilidad de estudiar flujos metropolitanos e intermunicipales que, en muchos casos, resultan fundamentales para entender la movilidad real de miles de personas residentes en la corona metropolitana. Si se dispusiera de estos ficheros, especialmente para autobuses interurbanos, el algoritmo desarrollado podría extenderse sin dificultad metodológica, permitiendo un análisis territorial mucho más amplio y profundo.</p>
+        <p class="mb-4">Una segunda limitación, de carácter tecnológico, ha sido la dependencia funcional de la librería r5py para la estimación de tiempos de viaje entre paradas. Si bien r5py ha resultado útil para obtener una aproximación multimodal razonable a la duración de los trayectos, se trata de una herramienta todavía en fase de desarrollo activo, con ciertas limitaciones de rendimiento, escalabilidad y configuración técnica. Esta dependencia condiciona tanto la velocidad del procesamiento como la flexibilidad de los análisis temporales, y señala la necesidad futura de explorar otras herramientas de enrutamiento más robustas o adaptadas a contextos urbanos de alta densidad.</p>
+        <p class="mb-4">Más allá de estas limitaciones técnicas, el desarrollo del TFM ha estado también condicionado por restricciones físicas y logísticas relevantes. En concreto, la base de datos original con los más de once millones de validaciones proporcionados por el CRTM estaba alojada en un servidor MongoDB al que solo se podía acceder desde un ordenador fijo ubicado en dependencias de la Universidad. Esto ha implicado la necesidad de acudir presencialmente de forma continuada al campus para poder ejecutar los scripts de consulta y extracción de datos, lo cual ha supuesto una carga adicional de tiempo, planificación y desplazamientos. Esta condición no solo ha limitado la agilidad del desarrollo técnico, sino que ha influido también en los tiempos de validación y testeo de los resultados.</p>
+        <p class="mb-4">Finalmente, es importante señalar que todo este trabajo se ha desarrollado en un marco temporal limitado, propio de un TFM. Aunque se han conseguido resultados robustos y metodológicamente válidos, el margen de mejora sería aún mayor si se contara con más tiempo para experimentar con parámetros, realizar pruebas cruzadas o implementar variantes más complejas del algoritmo. Estas limitaciones, sin embargo, no restan valor al enfoque desarrollado, sino que señalan con claridad los siguientes pasos necesarios para consolidarlo.</p>
+        <p class="mb-4">El desarrollo del presente TFM ha generado no solo un conjunto de resultados empíricos relevantes, sino también una herramienta metodológica de gran potencial para investigaciones futuras. A partir de un problema que hasta ahora no contaba con soluciones implementadas, reconstruir trayectos reales a partir de datos de validación, se ha creado un algoritmo automatizable, reproducible y adaptado al contexto urbano de Madrid. Esta aportación abre nuevas posibilidades analíticas que, hasta ahora, simplemente no eran viables.</p>
+        <p class="mb-4">Una primera línea de trabajo es la mejora del propio algoritmo. Aunque los resultados han mostrado una gran coherencia, el modelo puede refinarse mediante reglas más específicas para trayectos multimodales, mejor tratamiento de casos atípicos o incluso el uso de técnicas de aprendizaje automático si se contara con un conjunto de trayectos etiquetados. Además, este algoritmo puede ser aplicado, sin grandes modificaciones, en otros entornos urbanos siempre que se disponga de sistemas de validación unidireccional (en la entrada) como ocurre en muchas ciudades europeas, lo que amplía significativamente su potencial de reutilización en sistemas de movilidad complejos.</p>
+        <p class="mb-4">Más allá de su evolución técnica, las líneas más prometedoras se abren en el plano del análisis social, económico y territorial de la movilidad. Medir la movilidad de forma directa es, por definición, una tarea extremadamente compleja: los desplazamientos humanos están mediados por múltiples factores (intencionales, modales, contextuales) que no siempre pueden observarse de forma directa. Sin embargo, lo que sí puede medirse con mayor precisión son los flujos de movimiento, es decir, las conexiones efectivas entre puntos de la ciudad que reflejan los comportamientos colectivos. El algoritmo desarrollado permite por primera vez obtener esos flujos con un nivel de detalle suficientemente alto como para iniciar estudios más allá de la ingeniería de transporte. Por ejemplo, se abre la puerta a realizar análisis sociológicos de movilidad urbana, vinculando los trayectos reconstruidos con variables como renta, nivel educativo, edad o género (cuando se disponga de estos datos agregados), lo cual permitiría explorar fenómenos de exclusión modal, dependencia del transporte público o desigualdad territorial en el acceso a servicios. También se podrían realizar estudios temporales de comportamiento, observando cómo varían los flujos en función de la hora del día, el tipo de jornada o las condiciones climáticas, con aplicaciones directas en planificación operativa de líneas y frecuencias.</p>
+        <p class="mb-4">Otra línea de interés sería el análisis de la accesibilidad real (no solo teórica) a equipamientos clave como hospitales, centros educativos o nodos de empleo, midiendo los trayectos efectivamente realizados desde cada zona de origen y no únicamente su conectividad potencial. De igual forma, se podrían estudiar los grados de dependencia modal entre barrios, observando qué zonas requieren más transbordos, qué modos se combinan con mayor frecuencia y qué implicaciones tiene eso para la equidad del sistema. Finalmente, una de las aplicaciones más ambiciosas sería la generación de una capa geoespacial de flujos entre zonas, ya sea a nivel de estación, parada o agregación territorial, donde se represente el número estimado de personas que se desplazan entre cada par de nodos. Esta información podría utilizarse tanto para modelar cargas en la red, como para diseñar estrategias de refuerzo, reestructuración de líneas o análisis de resiliencia del sistema ante cambios externos.</p>
+        <p class="mb-4">En definitiva, el trabajo desarrollado en este TFM constituye mucho más que una solución técnica a un problema puntual. Representa un punto de partida para una nueva forma de entender la movilidad urbana desde los datos reales, basada en evidencia empírica, con métodos transparentes, y con un enfoque interdisciplinar que une movilidad, tecnología y justicia social.</p>
+        <p class="mt-4">Consulta el artículo completo <a href="TFM_JimenezFernandezJuanRecortadoFinal_compressed.pdf" class="text-blue-600 hover:underline">[📄 PDF]</a>, explora la herramienta interactiva o contáctame en <a href="mailto:juanji07@ucm.es" class="text-blue-600 hover:underline">juanji07@ucm.es</a>.</p>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="content-card fade-in text-center">
+        <h2 class="text-3xl font-semibold mb-4">Conecta conmigo</h2>
+        <div class="flex justify-center space-x-4">
+          <a href="https://github.com/yokuta" target="_blank">
+            <img src="../imagenes/github2.png" alt="GitHub" class="h-12 hover:opacity-80">
+          </a>
+          <a href="https://www.linkedin.com/in/juan-jimenez-fernandez" target="_blank">
+            <img src="../imagenes/linkedin2.png" alt="LinkedIn" class="h-12 hover:opacity-80">
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Scroll-based animation for fade-in effect
+    const fadeInElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    fadeInElements.forEach(element => observer.observe(element));
+  </script>
+  <script>
+    window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+
+        const progressBar = document.getElementById("scroll-progress-bar");
+        progressBar.style.width = scrollPercent + "%";
+    });
+   </script>
+   <script>
+        const observer1 = new IntersectionObserver(
+            entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                }
+            });
+            },
+            { threshold: 0.1 }
+        );
+
+        document.querySelectorAll('.fade-in-on-scroll').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-4', 'transition', 'duration-700');
+            observer1.observe(el);
+        });
+    </script>
+
+
+</body>
+</html>
