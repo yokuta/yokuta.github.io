@@ -233,6 +233,44 @@
     }
 
 
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: 2rem;
+      padding: 0.2rem 0.35rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(6px);
+    }
+
+    .lang-switch button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,0.65);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.25rem 0.45rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .lang-switch button.active {
+      background: rgba(255,255,255,0.95);
+      color: #000;
+    }
+
+    .lang-switch span {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.8rem;
+    }
+
+
   </style>
 </head>
 <body>
@@ -254,8 +292,13 @@
         <img src="imagenes/duck.gif" alt="Logo Duck" class="logo-img">
       </div>
       <nav class="menu">
-        <a href="proyectos.html">Proyectos</a>
-        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="proyectos.html" data-i18n="navProjects">Proyectos</a>
+        <a href="sobre-mi.html" data-i18n="navAbout">Sobre mí</a>
+        <div class="lang-switch" aria-label="Selector de idioma">
+          <button type="button" data-lang="es" class="active">ES</button>
+          <span>/</span>
+          <button type="button" data-lang="en">EN</button>
+        </div>
       </nav>
     </header>
 
@@ -284,56 +327,113 @@
     cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   });
 
-  // Máquina de escribir
-  const text1 = "¡Hola!";
-  const text2 = "Soy Juan, la web está...";
-  const text3 = "...en proceso";
+  // Idiomas
+  const translations = {
+    es: {
+      navProjects: "Proyectos",
+      navAbout: "Sobre mí",
+      text1: "¡Hola!",
+      text2: "Soy Juan, la web está...",
+      text3: "...en proceso"
+    },
+    en: {
+      navProjects: "Projects",
+      navAbout: "About me",
+      text1: "Hi!",
+      text2: "I’m Juan, this website is...",
+      text3: "...a work in progress"
+    }
+  };
+
+  const savedLang = localStorage.getItem("siteLang") || "es";
+  let currentLang = savedLang;
 
   const line1 = document.getElementById("line1");
   const line2 = document.getElementById("line2");
   const line3 = document.getElementById("line3");
+  const email = document.getElementById("email");
 
-  let i1 = 0, i2 = 0, i3 = 0;
+  let typingTimers = [];
 
-  function typeLine1() {
-    if (i1 < text1.length) {
-      line1.textContent += text1.charAt(i1);
-      i1++;
-      setTimeout(typeLine1, 180); // Más lento
-    } else {
-      line1.style.opacity = 1;
-      setTimeout(typeLine2, 500); // Espera antes de la siguiente línea
-    }
+  function clearTypingTimers() {
+    typingTimers.forEach(timer => clearTimeout(timer));
+    typingTimers = [];
   }
 
-  function typeLine2() {
-    if (i2 < text2.length) {
-      line2.textContent += text2.charAt(i2);
-      i2++;
-      setTimeout(typeLine2, 80);
-    } else {
-      line2.style.opacity = 1;
-      setTimeout(typeLine3, 500); // Espera antes de la tercera línea
-    }
+  function delayed(fn, time) {
+    const timer = setTimeout(fn, time);
+    typingTimers.push(timer);
   }
 
-  function typeLine3() {
-    if (i3 < text3.length) {
-      line3.textContent += text3.charAt(i3);
-      i3++;
-      setTimeout(typeLine3, 80);
-    } else {
-      line3.style.opacity = 1;
-      
-      const email = document.getElementById("email");
-      email.textContent = "jjimenezfernan@gmail.com";
-      email.classList.add("show");
-
-    }
+  function updateStaticTexts(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (translations[lang][key]) el.textContent = translations[lang][key];
+    });
+    document.querySelectorAll(".lang-switch button").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
   }
 
-  // Iniciar animación
-  setTimeout(typeLine1, 500);
+  function startTyping(lang) {
+    clearTypingTimers();
+    const { text1, text2, text3 } = translations[lang];
+    line1.textContent = "";
+    line2.textContent = "";
+    line3.textContent = "";
+    email.textContent = "";
+    email.classList.remove("show");
+
+    let i1 = 0, i2 = 0, i3 = 0;
+
+    function typeLine1() {
+      if (i1 < text1.length) {
+        line1.textContent += text1.charAt(i1++);
+        delayed(typeLine1, 180);
+      } else {
+        line1.style.opacity = 1;
+        delayed(typeLine2, 500);
+      }
+    }
+
+    function typeLine2() {
+      if (i2 < text2.length) {
+        line2.textContent += text2.charAt(i2++);
+        delayed(typeLine2, 80);
+      } else {
+        line2.style.opacity = 1;
+        delayed(typeLine3, 500);
+      }
+    }
+
+    function typeLine3() {
+      if (i3 < text3.length) {
+        line3.textContent += text3.charAt(i3++);
+        delayed(typeLine3, 80);
+      } else {
+        line3.style.opacity = 1;
+        email.textContent = "jjimenezfernan@gmail.com";
+        email.classList.add("show");
+      }
+    }
+
+    delayed(typeLine1, 500);
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem("siteLang", lang);
+    updateStaticTexts(lang);
+    startTyping(lang);
+  }
+
+  document.querySelectorAll(".lang-switch button").forEach(btn => {
+    btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+  });
+
+  updateStaticTexts(currentLang);
+  startTyping(currentLang);
 
   // Redirección con fade
   setTimeout(() => {

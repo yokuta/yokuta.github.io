@@ -385,6 +385,46 @@
       }
     }
 
+
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: 2rem;
+      padding: 0.2rem 0.35rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(6px);
+    }
+
+    .lang-switch button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,0.65);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.25rem 0.45rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .lang-switch button.active {
+      background: rgba(255,255,255,0.95);
+      color: #000;
+    }
+
+    .lang-switch span {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.8rem;
+    }
+
+
     @media (max-width: 480px) {
       .menu {
         flex-direction: column;
@@ -420,8 +460,13 @@
       </a>
     </div>
     <nav class="menu">
-      <a href="proyectos.html">Proyectos</a>
-      <a href="sobre-mi.html">Sobre mí</a>
+      <a href="proyectos.html" data-i18n="navProjects">Proyectos</a>
+      <a href="sobre-mi.html" data-i18n="navAbout">Sobre mí</a>
+        <div class="lang-switch" aria-label="Selector de idioma">
+          <button type="button" data-lang="es" class="active">ES</button>
+          <span>/</span>
+          <button type="button" data-lang="en">EN</button>
+        </div>
     </nav>
   </header>
 
@@ -431,7 +476,7 @@
       <section class="about-me">
         <!-- TEXTO A LA IZQUIERDA -->
         <div class="about-text">
-          <h2 class="typing-animation">Sobre mí</h2>
+          <h2 class="typing-animation" data-i18n="aboutTitle">Sobre mí</h2>
           <p id="line1" class="typing-paragraph"></p>
           <p id="line2" class="typing-paragraph"></p>
           <p id="line3" class="typing-paragraph"></p>
@@ -534,13 +579,55 @@
       scrollCarousel(1);
     }, 5000);
 
-    // Animación de escritura de párrafos
-    const paragraphs = [
-      "Estudié Ingeniería Informática en la UPM y más tarde cursé un máster en Ciudades Inteligentes en la UCM.",
-      "Me apasiona trabajar con datos: entender cómo se generan, cómo fluyen y cómo pueden ayudarnos a tomar mejores decisiones. Desde grandes volúmenes de información urbana hasta registros más pequeños y personales, creo que todo dato tiene algo que se puede contar.",
-      "Me interesa especialmente transformar los datos en narrativas visuales y accesibles. Visualizar información es, para mí, una manera de traducir la complejidad del mundo en algo claro y comprensible.",
-      "Además de mi interés profesional, soy un apasionado de los viajes y la literatura. La imagen que ves a la derecha pertenece a un viaje que hice en moto por África, en una ruta que recuerda a la de uno de mis autores favoritos: Manu Leguineche en El camino más corto."
-    ];
+    // Idiomas
+    const translations = {
+      es: {
+        navProjects: "Proyectos",
+        navAbout: "Sobre mí",
+        aboutTitle: "Sobre mí",
+        paragraphs: [
+          "Estudié Ingeniería Informática en la UPM y más tarde cursé un máster en Ciudades Inteligentes en la UCM.",
+          "Me apasiona trabajar con datos: entender cómo se generan, cómo fluyen y cómo pueden ayudarnos a tomar mejores decisiones. Desde grandes volúmenes de información urbana hasta registros más pequeños y personales, creo que todo dato tiene algo que se puede contar.",
+          "Me interesa especialmente transformar los datos en narrativas visuales y accesibles. Visualizar información es, para mí, una manera de traducir la complejidad del mundo en algo claro y comprensible.",
+          "Además de mi interés profesional, soy un apasionado de los viajes y la literatura. La imagen que ves a la derecha pertenece a un viaje que hice en moto por África, en una ruta que recuerda a la de uno de mis autores favoritos: Manu Leguineche en El camino más corto."
+        ]
+      },
+      en: {
+        navProjects: "Projects",
+        navAbout: "About me",
+        aboutTitle: "About me",
+        paragraphs: [
+          "I studied Computer Engineering at UPM and later completed a master’s degree in Smart Cities at UCM.",
+          "I love working with data: understanding how it is generated, how it flows and how it can help us make better decisions. From large urban datasets to smaller, more personal records, I believe every dataset has a story to tell.",
+          "I am especially interested in turning data into visual and accessible narratives. For me, visualising information is a way of translating the complexity of the world into something clear and understandable.",
+          "Beyond my professional interests, I am passionate about travel and literature. The image on the right belongs to a motorcycle trip I took through Africa, following a route reminiscent of one of my favourite authors: Manu Leguineche in El camino más corto."
+        ]
+      }
+    };
+
+    let paragraphTimers = [];
+
+    function clearParagraphTimers() {
+      paragraphTimers.forEach(timer => clearTimeout(timer));
+      paragraphTimers = [];
+    }
+
+    function setLanguage(lang) {
+      localStorage.setItem("siteLang", lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      document.querySelectorAll(".lang-switch button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      startParagraphAnimation(lang);
+    }
+
+    document.querySelectorAll(".lang-switch button").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
 
     function typeParagraph(text, elementId, delay, callback) {
       const element = document.getElementById(elementId);
@@ -554,7 +641,7 @@
 
           element.innerHTML += text.charAt(i);
           i++;
-          setTimeout(type, tag ? 0 : delay);
+          paragraphTimers.push(setTimeout(type, tag ? 0 : delay));
         } else if (callback) {
           callback();
         }
@@ -563,16 +650,26 @@
       type();
     }
 
-    // Iniciar secuencia de escritura después de que termine la animación del título
-    setTimeout(() => {
-      typeParagraph(paragraphs[0], "line1", 40, () => {
-        typeParagraph(paragraphs[1], "line2", 30, () => {
-          typeParagraph(paragraphs[2], "line3", 30, () => {
-            typeParagraph(paragraphs[3], "line4", 30);
+    function startParagraphAnimation(lang) {
+      clearParagraphTimers();
+      const paragraphs = translations[lang].paragraphs;
+      ["line1", "line2", "line3", "line4"].forEach(id => {
+        document.getElementById(id).innerHTML = "";
+      });
+
+      const timer = setTimeout(() => {
+        typeParagraph(paragraphs[0], "line1", 40, () => {
+          typeParagraph(paragraphs[1], "line2", 30, () => {
+            typeParagraph(paragraphs[2], "line3", 30, () => {
+              typeParagraph(paragraphs[3], "line4", 30);
+            });
           });
         });
-      });
-    }, 3500);
+      }, 700);
+      paragraphTimers.push(timer);
+    }
+
+    setLanguage(localStorage.getItem("siteLang") || "es");
   </script>
 </body>
 </html>

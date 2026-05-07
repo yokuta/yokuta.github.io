@@ -74,6 +74,45 @@ main{
     grid-template-columns:1fr !important;
   }
 }
+
+
+/* Language switch */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 2rem;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(6px);
+}
+
+.lang-switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem 0.45rem;
+  border-radius: 999px;
+  transition: all 0.25s ease;
+}
+
+.lang-switch button.active {
+  background: rgba(255,255,255,0.95);
+  color: #000;
+}
+
+.lang-switch span {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.8rem;
+}
+
 </style>
 
 </head>
@@ -98,8 +137,13 @@ main{
         </a>
       </div>
       <nav class="menu">
-        <a href="proyectos.html">Proyectos</a>
-        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="proyectos.html" data-i18n="navProjects">Proyectos</a>
+        <a href="sobre-mi.html" data-i18n="navAbout">Sobre mí</a>
+        <div class="lang-switch" aria-label="Selector de idioma">
+          <button type="button" data-lang="es" class="active">ES</button>
+          <span>/</span>
+          <button type="button" data-lang="en">EN</button>
+        </div>
       </nav>
     </header>
 
@@ -108,37 +152,37 @@ main{
         <div class="project-card">
           <img src="imagenes/proyectos/sunTrackMadrid.png" alt="SunTrack Madrid">
           <h3>SunTrack Madrid</h3>
-          <p>Modelo geoespacial para analizar la exposición solar y las sombras en las terrazas de los baraes de Madrid a partir de datos LiDAR y simulación solar.</p>
-          <a href="https://yokuta.github.io/sunTrackMadrid/" target="_blank" rel="noopener noreferrer">Ver proyecto</a>
+          <p data-i18n="suntrackDesc">Modelo geoespacial para analizar la exposición solar y las sombras en las terrazas de los bares de Madrid a partir de datos LiDAR y simulación solar.</p>
+          <a href="https://yokuta.github.io/sunTrackMadrid/" target="_blank" rel="noopener noreferrer" data-i18n="viewProject">Ver proyecto</a>
         </div>
 
 		<div class="project-card">
 		  <img src="imagenes/proyectos/accesibilidadMadrid.png" alt="Accesibilidad en Madrid">
-		  <h3>Accesibilidad en Madrid</h3>
-		  <p>Análisis geoespacial de la accesibilidad peatonal en Madrid a partir de la anchura de las aceras. El proyecto identifica estrechamientos críticos y fragmentos inaccesibles que rompen la continuidad peatonal para personas con movilidad reducida.</p>
-		  <a href="https://yokuta.github.io/accesibilidadAcerasMadrid/" target="_blank" rel="noopener noreferrer">Ver proyecto</a>
+		  <h3 data-i18n="accessTitle">Accesibilidad en Madrid</h3>
+		  <p data-i18n="accessDesc">Análisis geoespacial de la accesibilidad peatonal en Madrid a partir de la anchura de las aceras. El proyecto identifica estrechamientos críticos y fragmentos inaccesibles que rompen la continuidad peatonal para personas con movilidad reducida.</p>
+		  <a href="https://yokuta.github.io/accesibilidadAcerasMadrid/" target="_blank" rel="noopener noreferrer" data-i18n="viewProject">Ver proyecto</a>
 		</div>
 
         <div class="project-card">
           <img src="imagenes/proyectos/semanaGrande.png" alt="Proyecto Santander Semana Grande">
-          <h3>Proyecto Santander - Semana Grande</h3>
-          <p>Diseño de experiencia interactiva para el evento cultural más emblemático de Santander.</p>
-          <a href="proyectos/proyectoSantanderSemanaGrande.html">Ver más</a>
+          <h3 data-i18n="santanderTitle">Proyecto Santander - Semana Grande</h3>
+          <p data-i18n="santanderDesc">Diseño de experiencia interactiva para el evento cultural más emblemático de Santander.</p>
+          <a href="proyectos/proyectoSantanderSemanaGrande.html" data-i18n="seeMore">Ver más</a>
         </div>
         
         <div class="project-card">
           <img src="imagenes/proyectos/sabina_letras.png" alt="Análisis emocional de Sabina">
-          <h3>Emociones en las letras de Sabina</h3>
-          <p>Un estudio de análisis de sentimientos en letras e interpretaciones de Joaquín Sabina usando inteligencia artificial y visualizaciones.</p>
-          <a href="proyectos/proyectoSabinaEmociones.html">Ver más</a>
+          <h3 data-i18n="sabinaTitle">Emociones en las letras de Sabina</h3>
+          <p data-i18n="sabinaDesc">Un estudio de análisis de sentimientos en letras e interpretaciones de Joaquín Sabina usando inteligencia artificial y visualizaciones.</p>
+          <a href="proyectos/proyectoSabinaEmociones.html" data-i18n="seeMore">Ver más</a>
         </div>
 
 
         <div class="project-card">
           <img src="imagenes/proyectos/traveltime.jpg" alt="Mapa acceso hospitales en España">
-          <h3>Acceso a hospitales desde municipios</h3>
-          <p>Un mapa que muestra el tiempo de viaje medio al hospital más cercano desde cada municipio en España.</p>
-          <a href="proyectos/proyectoHospitalesEspania.html">Ver más</a>
+          <h3 data-i18n="hospitalTitle">Acceso a hospitales desde municipios</h3>
+          <p data-i18n="hospitalDesc">Un mapa que muestra el tiempo de viaje medio al hospital más cercano desde cada municipio en España.</p>
+          <a href="proyectos/proyectoHospitalesEspania.html" data-i18n="seeMore">Ver más</a>
         </div>
 
 
@@ -152,6 +196,60 @@ main{
 
   </div>
   <div class="cursor-light" id="cursor-light"></div>
+
+<script>
+  const translations = {
+    es: {
+      navProjects: "Proyectos",
+      navAbout: "Sobre mí",
+      viewProject: "Ver proyecto",
+      seeMore: "Ver más",
+      suntrackDesc: "Modelo geoespacial para analizar la exposición solar y las sombras en las terrazas de los bares de Madrid a partir de datos LiDAR y simulación solar.",
+      accessTitle: "Accesibilidad en Madrid",
+      accessDesc: "Análisis geoespacial de la accesibilidad peatonal en Madrid a partir de la anchura de las aceras. El proyecto identifica estrechamientos críticos y fragmentos inaccesibles que rompen la continuidad peatonal para personas con movilidad reducida.",
+      santanderTitle: "Proyecto Santander - Semana Grande",
+      santanderDesc: "Diseño de experiencia interactiva para el evento cultural más emblemático de Santander.",
+      sabinaTitle: "Emociones en las letras de Sabina",
+      sabinaDesc: "Un estudio de análisis de sentimientos en letras e interpretaciones de Joaquín Sabina usando inteligencia artificial y visualizaciones.",
+      hospitalTitle: "Acceso a hospitales desde municipios",
+      hospitalDesc: "Un mapa que muestra el tiempo de viaje medio al hospital más cercano desde cada municipio en España."
+    },
+    en: {
+      navProjects: "Projects",
+      navAbout: "About me",
+      viewProject: "View project",
+      seeMore: "See more",
+      suntrackDesc: "A geospatial model to analyse solar exposure and shadows on Madrid bar terraces using LiDAR data and solar simulation.",
+      accessTitle: "Accessibility in Madrid",
+      accessDesc: "A geospatial analysis of pedestrian accessibility in Madrid based only on sidewalk width. The project identifies critical narrow points and inaccessible fragments that break pedestrian continuity for people with reduced mobility.",
+      santanderTitle: "Santander Project - Semana Grande",
+      santanderDesc: "Design of an interactive experience for Santander’s most emblematic cultural event.",
+      sabinaTitle: "Emotions in Sabina’s lyrics",
+      sabinaDesc: "A sentiment analysis study of Joaquín Sabina’s lyrics and interpretations using artificial intelligence and visualisations.",
+      hospitalTitle: "Hospital access from municipalities",
+      hospitalDesc: "A map showing average travel time to the nearest hospital from each municipality in Spain."
+    }
+  };
+
+  function setLanguage(lang) {
+    localStorage.setItem("siteLang", lang);
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (translations[lang][key]) el.textContent = translations[lang][key];
+    });
+    document.querySelectorAll(".lang-switch button").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+  }
+
+  document.querySelectorAll(".lang-switch button").forEach(btn => {
+    btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+  });
+
+  setLanguage(localStorage.getItem("siteLang") || "es");
+</script>
+
 </body>
 </html>
 
