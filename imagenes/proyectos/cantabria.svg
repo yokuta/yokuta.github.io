@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="Arial,sans-serif" fill="#eff6ff">
+  <title>Cantabria · Viviendas existentes por año de construcción</title>
+  <desc>Fuente: Catastro, vía elDiario.es. https://datos.eldiario.es/proyectos/2026/2026-cantabria-viviendas/04_serie_1980_2026.html</desc>
+  <rect width="600" height="320" rx="18" fill="#122738"/>
+  <text x="26" y="39" font-size="25" font-weight="bold">Viviendas por año de construcción</text>
+  <g fill="#76ced0">
+    <rect x="32" y="196.0" width="14" height="50.0"><title>1996: 4084</title></rect>
+    <rect x="50" y="188.3" width="14" height="57.7"><title>1997: 4714</title></rect>
+    <rect x="68" y="175.3" width="14" height="70.7"><title>1998: 5772</title></rect>
+    <rect x="86" y="171.0" width="14" height="75.0"><title>1999: 6123</title></rect>
+    <rect x="104" y="157.2" width="14" height="88.8"><title>2000: 7250</title></rect>
+    <rect x="122" y="153.9" width="14" height="92.1"><title>2001: 7522</title></rect>
+    <rect x="140" y="131.0" width="14" height="115.0"><title>2002: 9388</title></rect>
+    <rect x="158" y="138.6" width="14" height="107.4"><title>2003: 8764</title></rect>
+    <rect x="176" y="130.9" width="14" height="115.1"><title>2004: 9398</title></rect>
+    <rect x="194" y="126.3" width="14" height="119.7"><title>2005: 9768</title></rect>
+    <rect x="212" y="140.5" width="14" height="105.5"><title>2006: 8616</title></rect>
+    <rect x="230" y="130.0" width="14" height="116.0"><title>2007: 9467</title></rect>
+    <rect x="248" y="97.0" width="14" height="149.0" fill="#ffb36b"><title>2008: 12163</title></rect>
+    <rect x="266" y="150.6" width="14" height="95.4"><title>2009: 7784</title></rect>
+    <rect x="284" y="195.8" width="14" height="50.2"><title>2010: 4096</title></rect>
+    <rect x="302" y="216.7" width="14" height="29.3"><title>2011: 2393</title></rect>
+    <rect x="320" y="231.2" width="14" height="14.8"><title>2012: 1211</title></rect>
+    <rect x="338" y="233.6" width="14" height="12.4"><title>2013: 1013</title></rect>
+    <rect x="356" y="242.3" width="14" height="3.7"><title>2014: 301</title></rect>
+    <rect x="374" y="238.1" width="14" height="7.9"><title>2015: 644</title></rect>
+    <rect x="392" y="240.2" width="14" height="5.8"><title>2016: 472</title></rect>
+    <rect x="410" y="242.1" width="14" height="3.9"><title>2017: 322</title></rect>
+    <rect x="428" y="238.8" width="14" height="7.2"><title>2018: 584</title></rect>
+    <rect x="446" y="238.3" width="14" height="7.7"><title>2019: 627</title></rect>
+    <rect x="464" y="240.7" width="14" height="5.3"><title>2020: 429</title></rect>
+    <rect x="482" y="234.6" width="14" height="11.4"><title>2021: 931</title></rect>
+    <rect x="500" y="239.1" width="14" height="6.9"><title>2022: 567</title></rect>
+    <rect x="518" y="233.2" width="14" height="12.8"><title>2023: 1046</title></rect>
+    <rect x="536" y="234.9" width="14" height="11.1"><title>2024: 904</title></rect>
+    <rect x="554" y="236.2" width="14" height="9.8"><title>2025: 799</title></rect>
+  </g>
+  <g font-size="22">
+    <text x="255" y="85" text-anchor="middle" fill="#ffb36b" font-weight="bold">12.163</text>
+    <text x="28" y="273">1996</text>
+    <text x="255" y="273" text-anchor="middle">2008</text>
+    <text x="572" y="273" text-anchor="end">2025</text>
+    <text x="28" y="305" fill="#bad2db" font-size="20">Cantabria · Catastro / elDiario.es</text>
+  </g>
+</svg>
