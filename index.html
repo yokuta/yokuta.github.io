@@ -272,6 +272,7 @@
 
 
   </style>
+<link rel="stylesheet" href="/portfolio-nav.css">
 </head>
 <body>
 
@@ -289,10 +290,11 @@
     <!-- BARRA SUPERIOR -->
     <header class="top-bar">
       <div class="logo">
-        <img src="imagenes/duck.gif" alt="Logo Duck" class="logo-img">
+        <a href="/" aria-label="Inicio / Home"><img src="imagenes/duck.gif" alt="" class="logo-img"></a>
       </div>
-      <nav class="menu">
-        <a href="proyectos.html" data-i18n="navProjects">Proyectos</a>
+      <nav class="menu site-nav">
+        <a href="/proyectos.html" data-i18n="navProjects" data-en="Projects">Proyectos</a>
+        <a href="/contacto.html" data-i18n="navContact" data-en="Contact">Contacto</a>
         <div class="lang-switch" aria-label="Selector de idioma">
           <button type="button" data-lang="es" class="active">ES</button>
           <span>/</span>
@@ -330,20 +332,24 @@
   const translations = {
     es: {
       navProjects: "Proyectos",
+      navContact: "Contacto",
       text1: "¡Hola!",
       text2: "Soy Juan, la web está...",
       text3: "...en proceso"
     },
     en: {
       navProjects: "Projects",
+      navContact: "Contact",
       text1: "Hi!",
       text2: "I’m Juan, this website is...",
       text3: "...a work in progress"
     }
   };
 
-  const savedLang = localStorage.getItem("siteLang") || "es";
-  let currentLang = savedLang;
+  let currentLang = "es";
+  try {
+    if (localStorage.getItem("siteLang") === "en") currentLang = "en";
+  } catch { /* Keep Spanish when storage is unavailable. */ }
 
   const line1 = document.getElementById("line1");
   const line2 = document.getElementById("line2");
@@ -420,7 +426,9 @@
 
   function setLanguage(lang) {
     currentLang = lang;
-    localStorage.setItem("siteLang", lang);
+    try {
+      localStorage.setItem("siteLang", lang);
+    } catch { /* Persistence is optional. */ }
     updateStaticTexts(lang);
     startTyping(lang);
   }
@@ -441,5 +449,8 @@
   }, 15000);
 </script>
 
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a6f6d77c8e844b3b63d148a38901923"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>

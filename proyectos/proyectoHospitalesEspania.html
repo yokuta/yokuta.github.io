@@ -7,18 +7,24 @@
   <link rel="stylesheet" href="styleProjects.css" />
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
  
+<link rel="stylesheet" href="/portfolio-nav.css">
+  <script defer src="/portfolio-nav.js"></script>
 </head>
 <body>
   <div id="particles-js"></div>
   <header class="top-bar">
     <div class="logo">
-      <a href="https://yokuta.github.io/">
+      <a href="/">
         <img src="../imagenes/duck.gif" alt="Logo Duck" class="logo-img">
       </a>
     </div>
-    <nav class="menu">
-      <a href="../proyectos.html">Proyectos</a>
-    </nav>
+    <nav class="menu site-nav">
+        <a href="/proyectos.html" data-i18n="navProjects" data-en="Projects">Proyectos</a>
+        <a href="/contacto.html" data-i18n="navContact" data-en="Contact">Contacto</a>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es">ES</button> / <button type="button" data-lang="en">EN</button>
+        </div>
+      </nav>
   </header>
   
   <div class="content">
@@ -75,6 +81,9 @@
       </div>
     </main>
   </div>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a6f6d77c8e844b3b63d148a38901923"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 
