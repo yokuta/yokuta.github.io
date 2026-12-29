@@ -49,6 +49,13 @@ main{
   min-height:420px;
 }
 
+.cantabria { position: relative; }
+.cantabria a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .project-card img{
   width: 85%;
   max-height: 170px;
@@ -138,7 +145,6 @@ main{
       </div>
       <nav class="menu">
         <a href="proyectos.html" data-i18n="navProjects">Proyectos</a>
-        <a href="sobre-mi.html" data-i18n="navAbout">Sobre mí</a>
         <div class="lang-switch" aria-label="Selector de idioma">
           <button type="button" data-lang="es" class="active">ES</button>
           <span>/</span>
@@ -149,6 +155,14 @@ main{
 
     <main>
       <section class="projects-grid">
+        <div class="project-card cantabria">
+          <img src="imagenes/proyectos/cantabria.svg" alt="Cantabria: máximo de 12.163 viviendas construidas en 2008 según el Catastro">
+          <h3 data-i18n="cantabriaTitle">Historia del ladrillazo en Cantabria</h3>
+          <small data-i18n="cantabriaCategory">Periodismo de datos</small>
+          <p data-i18n="cantabriaDesc">Análisis de la evolución urbanística del litoral cántabro durante los últimos 30 años mediante datos catastrales, demográficos y geoespaciales.</p>
+          <a href="https://www.eldiario.es/cantabria/historia-ladrillazo-cantabria-casas-frente-mar-casas-vecinos_1_13746412.html" target="_blank" rel="noopener noreferrer" data-i18n="readArticle">Leer en elDiario.es</a>
+        </div>
+
         <div class="project-card">
           <img src="imagenes/proyectos/sunTrackMadrid.png" alt="SunTrack Madrid">
           <h3>SunTrack Madrid</h3>
@@ -201,7 +215,10 @@ main{
   const translations = {
     es: {
       navProjects: "Proyectos",
-      navAbout: "Sobre mí",
+      cantabriaTitle: "Historia del ladrillazo en Cantabria",
+      cantabriaCategory: "Periodismo de datos",
+      cantabriaDesc: "Análisis de la evolución urbanística del litoral cántabro durante los últimos 30 años mediante datos catastrales, demográficos y geoespaciales.",
+      readArticle: "Leer en elDiario.es",
       viewProject: "Ver proyecto",
       seeMore: "Ver más",
       suntrackDesc: "Modelo geoespacial para analizar la exposición solar y las sombras en las terrazas de los bares de Madrid a partir de datos LiDAR y simulación solar.",
@@ -216,7 +233,10 @@ main{
     },
     en: {
       navProjects: "Projects",
-      navAbout: "About me",
+      cantabriaTitle: "The history of Cantabria’s building boom",
+      cantabriaCategory: "Data journalism",
+      cantabriaDesc: "An analysis of urban development along the Cantabrian coast over the last 30 years using cadastral, demographic and geospatial data.",
+      readArticle: "Read on elDiario.es",
       viewProject: "View project",
       seeMore: "See more",
       suntrackDesc: "A geospatial model to analyse solar exposure and shadows on Madrid bar terraces using LiDAR data and solar simulation.",
