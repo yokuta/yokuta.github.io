@@ -8,9 +8,10 @@ header.bg-white .site-nav a { color:inherit; }
 .site-nav :focus-visible, .feature a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
 .prize { display:inline-block; color:#ffdf91; font-weight:500; line-height:1.45; font-size:.86rem; max-width:32em; }
 .feature { margin:3vh auto; max-width:44rem; padding-bottom:3rem; }
-.contact-page .feature { margin-top:clamp(2rem,16vh,12rem); }
+.contact-page .feature { margin-top:clamp(1rem,5vh,4rem); }
 .feature h1 { font-size:clamp(2.2rem,5vw,3.55rem); letter-spacing:-.04em; line-height:1.1; margin:0 0 1rem; }
 .feature p { font-size:clamp(1.05rem,2vw,1.25rem); line-height:1.65; font-weight:300; }
+.contact-page .feature p { font-size:clamp(1rem,1.35vw,1.16rem); line-height:1.55; }
 .socials { display:flex; gap:1rem; margin-top:2rem; }
 .socials a, .viewer { display:inline-flex; align-items:center; justify-content:center; border-radius:2rem; color:white; background:#ffffff13; border:1px solid #ffffff70; transition:background .2s,transform .2s; }
 .socials a { width:3.2rem; height:3.2rem; }
